@@ -23,12 +23,15 @@ from hindsight_memory.core.config import (
     AUTHORS_SCORING_CONTEXT,
     CONNECT_TIMEOUT_S,
     DEFAULT_MODEL,
+    EMBEDDING_DIMENSION,
+    EMBEDDING_MODEL,
     REFLECT_TOKEN_BUDGET,
     STATEMENT_TIMEOUT_S,
     Effort,
     ExtraContext,
     Fidelity,
     Settings,
+    name_revision,
 )
 from hindsight_memory.core.contracts import LanguageModel
 from hindsight_memory.core.errors import (
@@ -50,6 +53,7 @@ from hindsight_memory.evaluation.benchmark import (
 from hindsight_memory.evaluation.datasets import load_locomo, load_longmemeval
 from hindsight_memory.store.bank_files import load_bank, save_bank
 from hindsight_memory.store.contract import BankCopy
+from hindsight_memory.store.migrations import migrate
 from hindsight_memory.tempr.extraction import Conversation
 from hindsight_memory.tempr.retrieval import RecallOptions
 
@@ -242,8 +246,9 @@ def _save(options: Namespace) -> None:
 
 def _load(options: Namespace) -> None:
     """Read a bank from a file."""
-    with _open_stored_memory(options) as memory:
-        print(f"loaded {load_bank(memory.store, options.bank, options.file)} facts")
+    with _open_pool() as pool:  # without a model, like _save, also into a database that no memory has used yet
+        migrate(pool, EMBEDDING_DIMENSION, name_revision(EMBEDDING_MODEL))
+        print(f"loaded {load_bank(open_store(pool, options.fidelity), options.bank, options.file)} facts")
 
 
 def _benchmark(options: Namespace) -> None:

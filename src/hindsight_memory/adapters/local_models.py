@@ -10,7 +10,13 @@ import numpy as np
 import tiktoken
 
 from hindsight_memory.core.checks import checked, require_aware
-from hindsight_memory.core.config import EMBEDDING_MODEL, MODEL_REVISIONS, RERANKER_MODEL, TEMPORAL_FALLBACK_MODEL
+from hindsight_memory.core.config import (
+    EMBEDDING_MODEL,
+    MODEL_REVISIONS,
+    RERANKER_MODEL,
+    TEMPORAL_FALLBACK_MODEL,
+    name_revision,
+)
 from hindsight_memory.core.errors import HindsightError
 from hindsight_memory.core.records import DateRange, Embedding
 
@@ -41,7 +47,7 @@ class SentenceEmbedder:
         except ImportError as error:
             raise HindsightError(_MISSING_EXTRA) from error
         self._model = SentenceTransformer(model_name, revision=MODEL_REVISIONS.get(model_name))
-        self._model_name = "@".join(filter(None, (model_name, MODEL_REVISIONS.get(model_name))))
+        self._model_name = name_revision(model_name)
         self._lock = Lock()  # the tokenizer must not be used by two threads at once
 
     @property

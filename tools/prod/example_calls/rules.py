@@ -19,6 +19,7 @@ EXAMPLES: Examples = {
     "hindsight_memory.core.checks.require_positive": lambda: {"name": "count", "count": 1},
     "hindsight_memory.core.checks.require_text": lambda: {"name": "text", "text": "a"},
     "hindsight_memory.core.checks.require_unit_interval": lambda: {"name": "number", "number": 0.5},
+    "hindsight_memory.core.config.name_revision": lambda: {"model_name": "a-model"},
     "hindsight_memory.core.config.EntityWeights": lambda: {"name": 0.5, "cooccurrence": 0.3, "time": 0.2},
     "hindsight_memory.core.config.GraphSettings": lambda: {
         "temporal_window_hours": 24.0,

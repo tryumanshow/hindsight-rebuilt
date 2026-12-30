@@ -17,6 +17,7 @@ __all__ = [
     "CONNECT_TIMEOUT_S",
     "CONTRADICTION_STEPS",
     "DEFAULT_MODEL",
+    "EMBEDDING_DIMENSION",
     "EMBEDDING_MODEL",
     "ENTITY_MATCH_THRESHOLD",
     "ENTITY_MULTIPLIER",
@@ -51,6 +52,7 @@ __all__ = [
     "Settings",
     "SummaryScope",
     "SummarySettings",
+    "name_revision",
 ]
 
 
@@ -82,6 +84,7 @@ class EntityWeights:
 RERANKER_MODEL: Final = "cross-encoder/ms-marco-MiniLM-L-6-v2"  # [paper] §4.2.4
 TEMPORAL_FALLBACK_MODEL: Final = "google/flan-t5-small"  # [paper] §4.2.2
 EMBEDDING_MODEL: Final = "BAAI/bge-small-en-v1.5"  # [official] hindsight-api/hindsight_api/config.py@fcea8af
+EMBEDDING_DIMENSION: Final = 384  # [std] components of a vector of EMBEDDING_MODEL, from its model card
 # [prod] a model that changes on the hub must not change the results
 MODEL_REVISIONS: Final[Mapping[str, str]] = MappingProxyType(
     {
@@ -90,6 +93,22 @@ MODEL_REVISIONS: Final[Mapping[str, str]] = MappingProxyType(
         EMBEDDING_MODEL: "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
     }
 )
+
+
+@checked
+def name_revision(model_name: str) -> str:
+    """Name a model with its revision if it is pinned.
+
+    Args:
+        model_name: The model.
+
+    Returns:
+        The name that a database keeps, so that vectors of two models never meet.
+
+    """
+    return "@".join(filter(None, (model_name, MODEL_REVISIONS.get(model_name))))
+
+
 CAUSE_MULTIPLIER: Final = 2.0  # [official] hindsight-api/hindsight_api/engine/search/graph_retrieval.py@fcea8af
 INFLUENCE_MULTIPLIER: Final = 1.5  # [official] hindsight-api/hindsight_api/engine/search/graph_retrieval.py@fcea8af
 ENTITY_MULTIPLIER: Final = (

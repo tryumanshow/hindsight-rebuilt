@@ -21,6 +21,7 @@ from hindsight_memory.core.errors import (
     InvalidArgumentError,
     ModelResponseError,
     ModelUnavailableError,
+    StoreError,
 )
 from hindsight_memory.core.profile import BankProfile
 from hindsight_memory.engine.memory import HindsightMemory
@@ -29,8 +30,10 @@ from hindsight_memory.prompting.schemas import (
     ObservationExtractionResponse,
     OpinionExtractionResponse,
 )
+from hindsight_memory.store.bank_files import save_bank
 from hindsight_memory.store.contract import MemoryStore
 from hindsight_memory.store.in_process import InProcessMemoryStore
+from hindsight_memory.store.migrations import drop_schema, migrate
 from hindsight_memory.store.postgres import PostgresMemoryStore
 from hindsight_memory.tempr.retrieval import RecallTools
 from hindsight_memory.testing.fakes import OverlapReranker, ScriptedLanguageModel, WordCounter, WordEmbedder
@@ -64,7 +67,7 @@ def scripted(monkeypatch: pytest.MonkeyPatch) -> ScriptedLanguageModel:
 
 @pytest.fixture
 def database(pool: ConnectionPool, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Let the command use the schema of this test."""
+    """Let the command use the schema of this test, which is made for the vectors of `WordEmbedder(4)`."""
 
     class Borrowed:
         def __init__(self, *_: object, **__: object) -> None:
@@ -78,6 +81,7 @@ def database(pool: ConnectionPool, monkeypatch: pytest.MonkeyPatch) -> None:
 
     monkeypatch.setenv("HINDSIGHT_DSN", "dbname=any")
     monkeypatch.setattr(command, "ConnectionPool", Borrowed)
+    monkeypatch.setattr(command, "EMBEDDING_DIMENSION", store_fixtures.DIMENSION, raising=False)
 
 
 @pytest.mark.usefixtures("scripted", "database")
@@ -93,6 +97,26 @@ def test_a_bank_lives_from_one_command_to_the_next(tmp_path: Path, capsys: pytes
     capsys.readouterr()
     assert command.main(["recall", "copy", "Alice", "--effort", "low"]) == 0
     assert "Alice said hello" in capsys.readouterr().out
+
+
+@pytest.mark.usefixtures("database")
+def test_a_bank_is_loaded_into_a_new_database_without_a_model(
+    pool: ConnectionPool, tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def refuse(*_: object, **__: object) -> None:
+        raise AssertionError("a model was opened")
+
+    monkeypatch.setattr(command, "open_memory", refuse)
+    monkeypatch.setattr(command, "_open_model", refuse)
+    kept, saved = InProcessMemoryStore(), tmp_path / "bank.jsonl"
+    kept.save_profile("b", BankProfile("Marvin", background="I cook"))
+    save_bank(kept, "b", saved)
+    drop_schema(pool)
+    assert command.main(["load", "copy", str(saved)]) == 0
+    assert capsys.readouterr().out == "loaded 0 facts\n"
+    assert PostgresMemoryStore(pool).get_profile("copy").background == "I cook"
+    with pytest.raises(StoreError, match="holds vectors of"):  # the database keeps to the model of the command
+        migrate(pool, store_fixtures.DIMENSION, "another model")
 
 
 @pytest.mark.usefixtures("scripted", "database")

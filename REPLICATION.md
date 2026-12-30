@@ -731,7 +731,7 @@ The last independent code review rated these minor: they do not lose or corrupt 
 - src/hindsight_memory/timeline/date_ranges.py: describe_period was not used by the product, and ObservationWriter.refresh_stale only by tests. Partly fixed since: describe_period is gone; refresh_stale is still only used by tests.
 - src/hindsight_memory/store/migrations.py: with a pool whose row_factory is dict_row, migrating an existing schema failed with a misleading StoreError. Fixed since: the migration sets its own row type.
 - src/hindsight_memory/engine/memory.py: in the official mode, a store failure while updating observations raised StoreError after the facts were already stored, although the documentation says that nothing is stored then. Fixed since: that failure is logged and the outcome is returned.
-- src/hindsight_memory/app/command.py: save and load opened every model although they only move rows, so a machine for backups needed the models. Partly fixed since: save opens no model; load still does.
+- src/hindsight_memory/app/command.py: save and load opened every model although they only move rows, so a machine for backups needed the models. Fixed since: neither opens a model, and load also works on a new database.
 - src/hindsight_memory/app/command.py: retain ended with a traceback on a file that is not UTF-8. Fixed since: it reports the file name as an invalid argument.
 - src/hindsight_memory/timeline/periods.py: in the official mode, queries such as `December 9999` and `March 0000` raised ValueError. Fixed since: a year that cannot be a date is no longer read as one.
 - src/hindsight_memory/tempr/extraction.py: an extracted fact with only 'N/A' or empty fields was stored with an empty text. Fixed since: such facts are left out and the causes are numbered without them.
@@ -1016,8 +1016,8 @@ Scope: the product package `src/hindsight_memory` and its tests. Measurement and
   - We first run a rule-based analyzer that uses two off-the-shelf date parsing libraries with multilingual support to normalize explicit and r… → [`src/hindsight_memory/timeline/date_ranges.py:37-57`](src/hindsight_memory/timeline/date_ranges.py#L37-L57)
   - For queries that cannot be resolved heuristically, → [`src/hindsight_memory/timeline/date_ranges.py:37-57`](src/hindsight_memory/timeline/date_ranges.py#L37-L57)
   - For queries that cannot be resolved heuristically, we fall back to a lightweight sequence-to-sequence model → [`src/hindsight_memory/timeline/date_ranges.py:37-57`](src/hindsight_memory/timeline/date_ranges.py#L37-L57)
-  - we fall back to a lightweight sequence-to-sequence model (here, we use google/flan-t5-small), which converts the remaining temporal express… → [`src/hindsight_memory/adapters/local_models.py:110-151`](src/hindsight_memory/adapters/local_models.py#L110-L151)
-  - (here, we use google/flan-t5-small) → [`src/hindsight_memory/adapters/local_models.py:110-151`](src/hindsight_memory/adapters/local_models.py#L110-L151)
+  - we fall back to a lightweight sequence-to-sequence model (here, we use google/flan-t5-small), which converts the remaining temporal express… → [`src/hindsight_memory/adapters/local_models.py:116-157`](src/hindsight_memory/adapters/local_models.py#L116-L157)
+  - (here, we use google/flan-t5-small) → [`src/hindsight_memory/adapters/local_models.py:116-157`](src/hindsight_memory/adapters/local_models.py#L116-L157)
   - which converts the remaining temporal expressions into a concrete date range [τstart , τend ]. → [`src/hindsight_memory/timeline/date_ranges.py:37-57`](src/hindsight_memory/timeline/date_ranges.py#L37-L57)
   - Graph traversal is restricted to memories in Rtemp , prioritizing events that actually occurred in the requested period. → [`src/hindsight_memory/tempr/retrieval.py:237-243`](src/hindsight_memory/tempr/retrieval.py#L237-L243)
   - Running these four channels in parallel yields a diverse set of candidates: semantically similar memories, exact lexical matches, graph-nei… → [`src/hindsight_memory/tempr/retrieval.py:202-214`](src/hindsight_memory/tempr/retrieval.py#L202-L214)
@@ -1038,7 +1038,7 @@ Scope: the product package `src/hindsight_memory` and its tests. Measurement and
   - It is also robust to missing items. If a candidate does not appear in a particular list, that strategy simply contributes nothing rather th… → [`src/hindsight_memory/ranking/fusion.py:14-34`](src/hindsight_memory/ranking/fusion.py#L14-L34)
 - **§4.2.4**
   - 4.2.4 N EURAL C ROSS -E NCODER R ERANKING After RRF fusion, TEMPR applies a neural cross-encoder reranker to refine precision on the top ca… → [`src/hindsight_memory/tempr/retrieval.py:255-262`](src/hindsight_memory/tempr/retrieval.py#L255-L262)
-  - We use cross-encoder/ms-marco-MiniLM-L-6-v2, which jointly encodes the query and each candidate memory and outputs a relevance score. → [`src/hindsight_memory/adapters/local_models.py:74-107`](src/hindsight_memory/adapters/local_models.py#L74-L107)
+  - We use cross-encoder/ms-marco-MiniLM-L-6-v2, which jointly encodes the query and each candidate memory and outputs a relevance score. → [`src/hindsight_memory/adapters/local_models.py:80-113`](src/hindsight_memory/adapters/local_models.py#L80-L113)
   - In our setting, we also include formatted temporal information in the input text, allowing the reranker to incorporate simple temporal cues… → [`src/hindsight_memory/tempr/retrieval.py:298-303`](src/hindsight_memory/tempr/retrieval.py#L298-L303)
 - **Eq. 16**
   - The final ranking is: Rfinal = argsortf ∈RRRF CE(Q, f ) (16) → [`src/hindsight_memory/tempr/retrieval.py:255-262`](src/hindsight_memory/tempr/retrieval.py#L255-L262)
@@ -1191,7 +1191,7 @@ Scope: the product package `src/hindsight_memory` and its tests. Measurement and
   - Each conversation averages 304.9 turns, 9,209.2 tokens, and 19.3 sessions, with some extending up to 35 sessions. → [`src/hindsight_memory/evaluation/datasets.py:80-98`](src/hindsight_memory/evaluation/datasets.py#L80-L98)
   - For each test question, H INDSIGHT generates a response using its memory retrieval and reflection pipeline. We then present both the genera… → [`src/hindsight_memory/evaluation/benchmark.py:72-85`](src/hindsight_memory/evaluation/benchmark.py#L72-L85)
   - For evaluation, we use GPT-OSS-120b as the judge LLM with temperature set to 0.0 to ensure consistent and deterministic scoring across all … → [`src/hindsight_memory/evaluation/judging.py:36-50`](src/hindsight_memory/evaluation/judging.py#L36-L50), [`src/hindsight_memory/evaluation/judging.py:53-74`](src/hindsight_memory/evaluation/judging.py#L53-L74)
-  - Token budgets for retrieval are set to <add> tokens for LongMemEval and <add> tokens for LoCoMo, balancing coverage and context efficiency. → [`src/hindsight_memory/app/command.py:63-63`](src/hindsight_memory/app/command.py#L63-L63)
+  - Token budgets for retrieval are set to <add> tokens for LongMemEval and <add> tokens for LoCoMo, balancing coverage and context efficiency. → [`src/hindsight_memory/app/command.py:67-67`](src/hindsight_memory/app/command.py#L67-L67)
 - **§7.2**
   - 7.2 E VALUATION M ETRICS We use an LLM-as-a-judge approach to evaluate response quality (see Appendix A.4 for the complete judge prompt tem… → [`src/hindsight_memory/evaluation/judging.py:53-74`](src/hindsight_memory/evaluation/judging.py#L53-L74)
   - For each test question, H INDSIGHT generates a response using its memory retrieval and reflection pipeline. → [`src/hindsight_memory/evaluation/benchmark.py:72-85`](src/hindsight_memory/evaluation/benchmark.py#L72-L85)
@@ -1205,7 +1205,7 @@ Scope: the product package `src/hindsight_memory` and its tests. Measurement and
   - Retrieved memories are then passed to CARA's reflection step, which generates the final response conditioned on the bank's behavioral profi… → [`src/hindsight_memory/evaluation/benchmark.py:72-85`](src/hindsight_memory/evaluation/benchmark.py#L72-L85)
   - We configure memory banks with neutral behavioral profiles (disposition parameters skepticism, literalism, and empathy all set to 3) → [`src/hindsight_memory/evaluation/benchmark.py:50-55`](src/hindsight_memory/evaluation/benchmark.py#L50-L55)
   - and low bias strength (0.2) for these experiments, since the benchmarks test factual recall rather than preference-conditioned reasoning. → [`src/hindsight_memory/evaluation/benchmark.py:50-55`](src/hindsight_memory/evaluation/benchmark.py#L50-L55)
-  - Token budgets for retrieval are set to <add> tokens for LongMemEval → [`src/hindsight_memory/app/command.py:63-63`](src/hindsight_memory/app/command.py#L63-L63)
+  - Token budgets for retrieval are set to <add> tokens for LongMemEval → [`src/hindsight_memory/app/command.py:67-67`](src/hindsight_memory/app/command.py#L67-L67)
 - **Table 3**
   - 18 Hindsight Technical Report Question Type single-session-user single-session-assistant single-session-preference knowledge-update tempora… → [`src/hindsight_memory/evaluation/benchmark.py:189-210`](src/hindsight_memory/evaluation/benchmark.py#L189-L210)
   - H INDSIGHT with OSS-120B achieves 89.0% overall accuracy, → [`src/hindsight_memory/evaluation/benchmark.py:189-210`](src/hindsight_memory/evaluation/benchmark.py#L189-L210)
