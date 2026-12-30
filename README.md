@@ -19,7 +19,7 @@ Memory for language model agents. It stores what the agent was told separately f
 | The authors' code | 87.7 | -6.2 (-13.5 to +1.2) |
 
 - **Models:** we used Claude Haiku 5.5 for the memory, the answers and the grading. The paper uses GPT-OSS-20B, GPT-OSS-120B and Gemini-3 Pro, with GPT-OSS-120B as the judge. We measured none of these. How capable the model is, and which model grades, can affect the results.
-- **Setup:** one conversation (`conv-30`) of LoCoMo, a benchmark of questions about long conversations. Each row was run once: the authors' code on 2026-12-26, the other two on 2026-12-30.
+- **Setup:** one conversation (`conv-30`) of LoCoMo, a benchmark of questions about long conversations. Each row was run once: the authors' code on 2026-12-26, the other two on 2026-12-30. The two runs of 2026-12-30 used [the first published version](MEASUREMENTS.md#conv-30) of this code, which has changed since.
 - **The paper's setting was not run.** The paper reports its gain on LongMemEval with GPT-OSS-20B: 83.6% against 39.0% for the full conversation. Conversations there have about 115,000 tokens. The one here has about 12,700 and fits into the prompt.
 - **On a longer conversation the memory was clearly worse.** On `conv-43` (178 questions) it scored 77.0 against 83.7, a difference of -6.7 (-11.9 to -1.6). On `conv-47` (150 questions) it scored 88.7 against 90.0, which is no clear difference. In both it read about a quarter of the tokens. These runs used earlier versions of this code.
 - We do not know why the memory scores lower.

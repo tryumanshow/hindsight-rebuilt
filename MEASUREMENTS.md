@@ -5,7 +5,7 @@ What was measured with a real model, and under which conditions. The page for a 
 The questions come from [LoCoMo](https://github.com/snap-research/locomo) (CC BY-NC 4.0). The data is not part of this
 repository, and its questions are described here in our own words.
 
-## LoCoMo, conversation `conv-30`, the current code
+## LoCoMo, conversation `conv-30`, the first published version <a id="conv-30"></a>
 
 Asked once on 2026-12-30, after the conditions were fixed: 81 questions, `claude-haiku-5-5` through Claude Code for the memory,
 the answers and the grading, with the judge prompt that the authors' code uses for LoCoMo. 589 requests, none failed.
@@ -21,6 +21,11 @@ not known. The other runs below used earlier versions of this code.
 The six that the memory missed: two about a photo, one that asks for a list (the memory gave only part of it), one that asks for a
 date (the memory called it uncertain), one about how a business is doing now, and one that names an event in different words than
 the conversation does.
+
+**Version.** This run used the package as in commit [`2bf56f6`](https://github.com/tryumanshow/hindsight-rebuilt/commit/2bf56f6). A later fix changed how the facts
+about an entity are divided when a summary request would pass 100,000 tokens (`request_tokens`). The requests of this run were not
+kept, so we cannot count how many passed that limit. The five runs through the API described below kept theirs: none of their 1,002
+summary requests did. The longest had 21,635 tokens on `conv-30` and 47,462 on the longer conversations.
 
 Tokens were not counted in this run. A recall reads at most 4,096 tokens; the full conversation has about 12,700.
 
