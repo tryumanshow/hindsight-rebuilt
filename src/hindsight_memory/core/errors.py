@@ -4,6 +4,7 @@ __all__ = [
     "BankNotFoundError",
     "HindsightError",
     "InvalidArgumentError",
+    "MemoryClosedError",
     "ModelResponseError",
     "ModelUnavailableError",
     "RevisionConflictError",
@@ -21,6 +22,10 @@ class InvalidArgumentError(HindsightError, ValueError):
 
 class BankNotFoundError(HindsightError, LookupError):
     """The named memory bank does not exist."""
+
+
+class MemoryClosedError(HindsightError):
+    """The memory was closed, so it does nothing any more. Its store can still be used."""
 
 
 class ModelResponseError(HindsightError):

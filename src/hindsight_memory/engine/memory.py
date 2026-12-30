@@ -12,7 +12,7 @@ from hindsight_memory.cara.reflection import answer_query
 from hindsight_memory.core.checks import checked, require_text
 from hindsight_memory.core.config import REFLECT_TOKEN_BUDGET, Fidelity, Settings
 from hindsight_memory.core.contracts import LanguageModel
-from hindsight_memory.core.errors import InvalidArgumentError, ModelResponseError, StoreError
+from hindsight_memory.core.errors import InvalidArgumentError, MemoryClosedError, ModelResponseError, StoreError
 from hindsight_memory.core.profile import BankProfile
 from hindsight_memory.core.records import Fact, Network, RankedFact
 from hindsight_memory.engine.background import ObservationRefresher
@@ -71,7 +71,10 @@ class MemoryParts:
 
 @checked
 class HindsightMemory:
-    """Banks that remember conversations, find what matters and answer in character."""
+    """Banks that remember conversations, find what matters and answer in character.
+
+    Once it is closed, every operation on a bank raises `MemoryClosedError`.
+    """
 
     fidelity: ClassVar[Fidelity] = Fidelity.PAPER
 
@@ -104,6 +107,7 @@ class HindsightMemory:
         self._writer = parts.writer
         self._refresher = ObservationRefresher(parts.writer)
         self._keeps_transcripts = settings.extra_context.transcript_tokens > 0
+        self._is_closed = False
 
     def __enter__(self) -> Self:
         """Return the memory itself."""
@@ -129,6 +133,7 @@ class HindsightMemory:
             InvalidArgumentError: The bank id or the agent's name is blank.
 
         """
+        self._require_open()
         require_text("bank_id", bank_id)
         self._store.save_profile(bank_id, profile)
 
@@ -145,7 +150,8 @@ class HindsightMemory:
             BankNotFoundError: There is no such bank.
 
         """
-        return self._store.get_profile(require_text("bank_id", bank_id))
+        self._require_open()
+        return self._read_profile(bank_id)
 
     def retain(self, bank_id: str, conversation: Conversation, background: str | None = None) -> RetainOutcome:
         """Remember a conversation and let it move existing opinions (Eq. 31).
@@ -165,9 +171,10 @@ class HindsightMemory:
             StoreError: The store failed, or the bank kept changing meanwhile. Nothing is stored then.
 
         """
+        self._require_open()
         if background is not None:
             self._check_background(background)
-        self.get_profile(bank_id)
+        self._read_profile(bank_id)
         narratives = self._extractor.extract_facts(conversation)
         prepared = self._recorder.prepare_facts(bank_id, narratives, conversation.context)
         if self._keeps_transcripts:
@@ -178,7 +185,7 @@ class HindsightMemory:
         # Every answer of the model is in. What follows is one write, so that a failure leaves nothing behind.
         def write(revisions: Sequence[OpinionRevision]) -> list[Fact]:
             nonlocal profile
-            if background is not None and profile and self.get_profile(bank_id) != profile.before:
+            if background is not None and profile and self._read_profile(bank_id) != profile.before:
                 profile = self._merge_background(bank_id, background)
             return self._recorder.store_facts(bank_id, prepared, [*revisions, *([profile] if profile else [])])
 
@@ -200,6 +207,7 @@ class HindsightMemory:
             StoreError: The profile kept changing meanwhile.
 
         """
+        self._require_open()
         require_text("snippet", snippet)
         for _ in range(_MERGE_ATTEMPTS):
             revision = self._merge_background(bank_id, snippet)
@@ -221,6 +229,7 @@ class HindsightMemory:
             BankNotFoundError: There is no such bank.
 
         """
+        self._require_open()
         count = self._store.delete_facts(bank_id, fact_ids)
         self._request_refresh(bank_id)
         return count
@@ -244,6 +253,7 @@ class HindsightMemory:
             InvalidArgumentError: The query is blank or the budget is below 1.
 
         """
+        self._require_open()
         found = self._recaller.recall(require_text("bank_id", bank_id), query, token_budget, options)
         self._request_refresh(bank_id, should_retry=False)  # another process may have left stale entities behind
         return found
@@ -293,7 +303,7 @@ class HindsightMemory:
         """
         options = options or RecallOptions()
         found = self.recollect(bank_id, query, token_budget, options)
-        answer = self._answer(self.get_profile(bank_id), query, found, options.asked_at)
+        answer = self._answer(self._read_profile(bank_id), query, found, options.asked_at)
         formed_at = options.asked_at or self._clock()
         opinions: list[Fact] = []
         has_lost_opinions = False
@@ -328,7 +338,8 @@ class HindsightMemory:
             The opinions in order of id.
 
         """
-        self.get_profile(bank_id)
+        self._require_open()
+        self._read_profile(bank_id)
         opinions: list[Fact] = []
         page = self._store.list_page(bank_id, "", limit=_OPINION_PAGE)
         while page:
@@ -353,9 +364,22 @@ class HindsightMemory:
         return self._refresher.wait_until_idle(timeout_s, bank_id)
 
     def close(self) -> None:
-        """Stop the background work and the search threads. Unfinished entities stay stale in the store."""
+        """Stop the background work and the search threads. Unfinished entities stay stale in the store.
+
+        A retain or an answer that is running may still finish. Only a search that has not started fails.
+        """
+        self._is_closed = True
         self._refresher.close()
         self._recaller.close()
+
+    def _require_open(self) -> None:
+        """Refuse a new operation once the memory is closed."""
+        if self._is_closed:
+            raise MemoryClosedError("the memory is closed")
+
+    def _read_profile(self, bank_id: str) -> BankProfile:
+        """Read a profile, also for an operation that was running when the memory closed."""
+        return self._store.get_profile(require_text("bank_id", bank_id))
 
     def _check_background(self, background: str) -> None:
         """Refuse what cannot be merged while a conversation is retained."""
@@ -363,7 +387,7 @@ class HindsightMemory:
 
     def _merge_background(self, bank_id: str, snippet: str) -> ProfileRevision:
         """Ask the model for the background with something new in it, without storing it."""
-        profile = self.get_profile(bank_id)
+        profile = self._read_profile(bank_id)
         return ProfileRevision(profile, replace(profile, background=self._merge(profile.background, snippet)))
 
     def _make_parts(

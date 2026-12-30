@@ -10,7 +10,7 @@ from typing import Final
 from hindsight_memory.core.checks import checked, require_aware, require_positive, require_text
 from hindsight_memory.core.config import RRF_K, Effort, Settings
 from hindsight_memory.core.contracts import Clock, DateRangeReader, Embedder, Reranker, TokenCounter
-from hindsight_memory.core.errors import ModelResponseError, StoreError
+from hindsight_memory.core.errors import MemoryClosedError, ModelResponseError, StoreError
 from hindsight_memory.core.records import DateRange, Embedding, Fact, Link, Network, RankedFact
 from hindsight_memory.graph.activation import spread_activation
 from hindsight_memory.ranking.channels import rank_by_period
@@ -87,6 +87,7 @@ class Recaller:
         self._settings = settings
         # Room for every channel of every network, so that one recall never waits for itself.
         self._threads = ThreadPoolExecutor(_CHANNELS * len(ALL_NETWORKS), thread_name_prefix="recall")
+        self._is_closed = False
 
     def recall(
         self, bank_id: str, query: str, token_budget: int, options: RecallOptions | None = None
@@ -105,6 +106,7 @@ class Recaller:
         Raises:
             BankNotFoundError: There is no such bank.
             InvalidArgumentError: The query is blank, the budget is below 1 or `asked_at` has no time zone.
+            MemoryClosedError: It was closed before the search started.
 
         """
         options = RecallOptions() if options is None else options
@@ -156,8 +158,9 @@ class Recaller:
         return Recollection((*facts, *summaries), tuple(transcripts))
 
     def close(self) -> None:
-        """Stop the threads that run the channels."""
-        self._threads.shutdown(cancel_futures=True)
+        """Finish the searches that have started and stop the threads that run them."""
+        self._is_closed = True
+        self._threads.shutdown()
 
     def _read_summaries(self, bank_id: str, facts: Sequence[RankedFact], token_budget: int) -> list[RankedFact]:
         """Read the summaries of the entities that the facts mention, each with the score of the first such fact."""
@@ -208,7 +211,14 @@ class Recaller:
         if period is not None:
             channels["temporal"] = lambda scope: self._search_period(scope, period, search)
         scopes = [SearchScope(bank_id, network) for network in dict.fromkeys(networks)]
-        return {name: [self._threads.submit(channel, scope) for scope in scopes] for name, channel in channels.items()}
+        try:
+            return {
+                name: [self._threads.submit(channel, scope) for scope in scopes] for name, channel in channels.items()
+            }
+        except RuntimeError as error:  # what a thread pool raises after its shutdown
+            if self._is_closed:
+                raise MemoryClosedError("the memory was closed before the search started") from error
+            raise
 
     def _search_graph(self, scope: SearchScope, search: Search) -> list[RankedFact]:
         """Follow links from the facts most similar to the query (Eq. 12)."""

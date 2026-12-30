@@ -1,7 +1,7 @@
 """The whole memory, on every store, with scripted models."""
 
 import logging
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from threading import Event
@@ -11,9 +11,9 @@ import store_fixtures
 
 from hindsight_memory.core.config import Fidelity, OpinionSettings, Settings
 from hindsight_memory.core.contracts import Prompt
-from hindsight_memory.core.errors import InvalidArgumentError, ModelResponseError
+from hindsight_memory.core.errors import InvalidArgumentError, MemoryClosedError, ModelResponseError
 from hindsight_memory.core.profile import BankProfile
-from hindsight_memory.core.records import Network
+from hindsight_memory.core.records import Embedding, Network
 from hindsight_memory.engine.memory import HindsightMemory
 from hindsight_memory.official import memory as official
 from hindsight_memory.official.prompting.schemas import OfficialRevision
@@ -80,7 +80,9 @@ def open_memory(store: MemoryStore) -> Iterator[Open]:
             AssessmentResponse: answers.get("assess", HELPS),
             OfficialRevision: OfficialRevision(action="keep", reasoning="", new_confidence=0.95),
         }
-        tools = RecallTools(WordEmbedder(4), OverlapReranker(), WordCounter(), DateRangeParser(), lambda: NOW)
+        tools = RecallTools(
+            answers.get("embedder", WordEmbedder(4)), OverlapReranker(), WordCounter(), DateRangeParser(), lambda: NOW
+        )
         kind = (
             official.OfficialHindsightMemory if settings and settings.fidelity is Fidelity.OFFICIAL else HindsightMemory
         )
@@ -187,6 +189,66 @@ def test_a_memory_can_be_closed_twice(open_memory: Open) -> None:
     memory.retain("b", say("hello"))
     memory.close()
     memory.close()
+
+
+OPERATIONS: dict[str, Callable[[HindsightMemory], object]] = {
+    "retain": lambda memory: memory.retain("b", say("goodbye")),
+    "recall": lambda memory: memory.recall("b", "Alice", 100),
+    "recollect": lambda memory: memory.recollect("b", "Alice", 100),
+    "reflect": lambda memory: memory.reflect("b", "Alice?"),
+    "set_profile": lambda memory: memory.set_profile("b", BankProfile("Someone else")),
+    "get_profile": lambda memory: memory.get_profile("b"),
+    "extend_background": lambda memory: memory.extend_background("b", "I cook"),
+    "delete_facts": lambda memory: memory.delete_facts("b", ["none"]),
+    "list_opinions": lambda memory: memory.list_opinions("b"),
+}
+
+
+@pytest.mark.parametrize("name", OPERATIONS)
+def test_every_operation_of_a_closed_memory_fails_in_the_same_way(open_memory: Open, name: str) -> None:
+    """None of them changes anything, and what was stored is still in the store."""
+    memory = open_memory()
+    memory.retain("b", say("hello"))
+    memory.close()
+    before = memory.store.get_profile("b"), len(memory.store.list_page("b", "", 10))
+    with pytest.raises(MemoryClosedError, match="closed"):
+        OPERATIONS[name](memory)
+    assert (memory.store.get_profile("b"), len(memory.store.list_page("b", "", 10))) == before
+
+
+def test_a_recall_fails_in_the_same_way_when_the_memory_closes_before_it_searches(open_memory: Open) -> None:
+    class ClosingEmbedder(WordEmbedder):
+        """Closes the memory while a query is embedded."""
+
+        def embed_texts(self, texts: Sequence[str]) -> list[Embedding]:
+            memory.close()
+            return super().embed_texts(texts)
+
+    memory = open_memory(embedder=ClosingEmbedder(4))
+    with pytest.raises(MemoryClosedError, match="closed"):
+        memory.recall("b", "Alice", 100)
+
+
+def test_a_retain_that_is_running_when_the_memory_closes_is_stored(open_memory: Open) -> None:
+    """The model has given its answer already."""
+
+    def close_and_extract(prompt: Prompt) -> FactExtractionResponse:
+        memory.close()
+        return extract(prompt)
+
+    memory = open_memory(extract=close_and_extract)
+    (fact,) = memory.retain("b", say("hello")).facts
+    assert [each.fact_id for each in memory.store.list_page("b", "", 10)] == [fact.fact_id]
+
+
+def test_an_answer_that_is_being_written_when_the_memory_closes_is_returned(open_memory: Open) -> None:
+    def close_and_answer(_: Prompt) -> str:
+        memory.close()
+        return "An answer."
+
+    memory = open_memory(text=close_and_answer)
+    reflection = memory.reflect("b", "What about Alice?")
+    assert (reflection.answer, len(reflection.new_opinions)) == ("An answer.", 1)
 
 
 @pytest.mark.parametrize("fidelity", Fidelity)
