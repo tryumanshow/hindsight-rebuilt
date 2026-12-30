@@ -15,7 +15,7 @@ def open_agent_memory(file: Path) -> HindsightMemory:
     if file.exists():
         load_bank(memory.store, BANK, file)
     else:
-        memory.set_profile(BANK, BankProfile("Assistant"))
+        memory.create_bank(BANK, BankProfile("Assistant"))
     return memory
 
 

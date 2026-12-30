@@ -28,6 +28,6 @@ with open_memory(open_model("claude-haiku-5-5", via="claude-code")) as memory:
     if FILE.exists():
         load_bank(memory.store, "agent", FILE)
     else:
-        memory.set_profile("agent", BankProfile("Assistant"))
+        memory.create_bank("agent", BankProfile("Assistant"))
     chat(memory, "I have a border collie called Rex.")
     chat(memory, "What breed is my dog?")

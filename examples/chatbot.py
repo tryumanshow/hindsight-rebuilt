@@ -14,7 +14,7 @@ with open_memory(model) as memory:
     if FILE.exists():
         load_bank(memory.store, "me", FILE)
     else:
-        memory.set_profile("me", BankProfile("Marvin"))
+        memory.create_bank("me", BankProfile("Marvin"))
 
     talk: list[str] = []
     while question := input("You: "):

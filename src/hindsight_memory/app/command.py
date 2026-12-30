@@ -52,7 +52,6 @@ from hindsight_memory.evaluation.benchmark import (
 )
 from hindsight_memory.evaluation.datasets import load_locomo, load_longmemeval
 from hindsight_memory.store.bank_files import load_bank, save_bank
-from hindsight_memory.store.contract import BankCopy
 from hindsight_memory.store.migrations import migrate
 from hindsight_memory.tempr.extraction import Conversation
 from hindsight_memory.tempr.retrieval import RecallOptions
@@ -207,7 +206,7 @@ def _retain(options: Namespace) -> None:
         raise InvalidArgumentError(f"file is not UTF-8 text: {options.file}") from error
     require_text("bank_id", options.bank)
     with _open_stored_memory(options) as memory:
-        memory.store.create_bank(options.bank, BankCopy(BankProfile(options.agent), (), (), (), frozenset()))
+        memory.create_bank(options.bank, BankProfile(options.agent))
         outcome = memory.retain(options.bank, conversation, options.background)
         for fact in outcome.facts:
             print(f"[{fact.network}] {fact.text}")

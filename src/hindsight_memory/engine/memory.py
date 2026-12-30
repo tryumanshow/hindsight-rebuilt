@@ -17,7 +17,7 @@ from hindsight_memory.core.profile import BankProfile
 from hindsight_memory.core.records import Fact, Network, RankedFact
 from hindsight_memory.engine.background import ObservationRefresher
 from hindsight_memory.prompting.schemas import FormedOpinion
-from hindsight_memory.store.contract import MemoryStore, OpinionRevision, ProfileRevision
+from hindsight_memory.store.contract import BankCopy, MemoryStore, OpinionRevision, ProfileRevision
 from hindsight_memory.tempr.extraction import Conversation, FactExtractor, NarrativeFact, list_mentions
 from hindsight_memory.tempr.observations import ObservationWriter
 from hindsight_memory.tempr.retention import FactRecorder
@@ -122,8 +122,25 @@ class HindsightMemory:
         """Where the banks are, for saving, loading and deleting them."""
         return self._store
 
+    def create_bank(self, bank_id: str, profile: BankProfile) -> bool:
+        """Create a bank. One that exists stays as it is, so an application can call this at every start.
+
+        Args:
+            bank_id: The bank.
+            profile: Name, disposition and background of its agent.
+
+        Returns:
+            False when there already is such a bank.
+
+        Raises:
+            InvalidArgumentError: The bank id or the agent's name is blank.
+
+        """
+        self._require_open()
+        return self._store.create_bank(require_text("bank_id", bank_id), BankCopy(profile, (), (), (), frozenset()))
+
     def set_profile(self, bank_id: str, profile: BankProfile) -> None:
-        """Create a bank, or change who its agent is.
+        """Create a bank, or replace the whole profile of its agent, with what `extend_background` added.
 
         Args:
             bank_id: The bank.

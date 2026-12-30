@@ -17,7 +17,7 @@ talk = Conversation("Alice: I joined Google! My desk is by the window.", datetim
 for name, extra in {"default": ExtraContext(), "authors' scoring": AUTHORS_SCORING_CONTEXT}.items():
     model = ScriptedLanguageModel("At Google.", {FactExtractionResponse: facts})  # stands in for a real model
     with HindsightMemory(InProcessMemoryStore(), model, tools, Settings(extra_context=extra)) as memory:
-        memory.set_profile("work", BankProfile("Marvin"))
+        memory.create_bank("work", BankProfile("Marvin"))
         memory.retain("work", talk)
         memory.reflect("work", "Where does Alice work?")
         asked = next(prompt.user for prompt in model.prompts if "Where does Alice work?" in prompt.user)

@@ -191,12 +191,30 @@ def test_a_memory_can_be_closed_twice(open_memory: Open) -> None:
     memory.close()
 
 
+def test_creating_a_bank_again_keeps_what_its_agent_has_learned(open_memory: Open) -> None:
+    """An application creates its bank at every start."""
+    memory = open_memory(text="I cook")
+    assert memory.create_bank("new", BankProfile("Marvin"))
+    memory.extend_background("new", "I cook")
+    kept = memory.get_profile("new")
+    assert kept.background == "I cook"
+    assert not memory.create_bank("new", BankProfile("Marvin"))
+    assert memory.get_profile("new") == kept
+
+
+@pytest.mark.parametrize("bank_id", ["", " "])
+def test_a_bank_needs_a_name(open_memory: Open, bank_id: str) -> None:
+    with pytest.raises(InvalidArgumentError, match="bank_id"):
+        open_memory().create_bank(bank_id, BankProfile("Marvin"))
+
+
 OPERATIONS: dict[str, Callable[[HindsightMemory], object]] = {
     "retain": lambda memory: memory.retain("b", say("goodbye")),
     "recall": lambda memory: memory.recall("b", "Alice", 100),
     "recollect": lambda memory: memory.recollect("b", "Alice", 100),
     "reflect": lambda memory: memory.reflect("b", "Alice?"),
     "set_profile": lambda memory: memory.set_profile("b", BankProfile("Someone else")),
+    "create_bank": lambda memory: memory.create_bank("other", BankProfile("Someone else")),
     "get_profile": lambda memory: memory.get_profile("b"),
     "extend_background": lambda memory: memory.extend_background("b", "I cook"),
     "delete_facts": lambda memory: memory.delete_facts("b", ["none"]),

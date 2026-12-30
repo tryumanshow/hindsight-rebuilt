@@ -29,7 +29,7 @@ model = ScriptedLanguageModel("Alice works at Google.", {FactExtractionResponse:
 tools = RecallTools(WordEmbedder(), OverlapReranker(), WordCounter(), DateRangeParser(), lambda: datetime.now(UTC))
 
 with HindsightMemory(InProcessMemoryStore(), model, tools) as memory:
-    memory.set_profile("work", BankProfile("Marvin"))
+    memory.create_bank("work", BankProfile("Marvin"))
     memory.retain("work", Conversation("Alice: I joined Google!", datetime(2024, 3, 1, tzinfo=UTC)))
     for found in memory.recall("work", "Where does Alice work?", token_budget=1000):
         print("Remembered:", found.fact.text)

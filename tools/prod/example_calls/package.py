@@ -77,6 +77,7 @@ EXAMPLES: Examples = {
         "conversation": hm.Conversation("Ann: hello", NOW),
         "background": "I sail",
     },
+    "hindsight_memory.HindsightMemory.create_bank": lambda: {"self": memory(), "bank_id": "c", "profile": PROFILE},
     "hindsight_memory.HindsightMemory.set_profile": lambda: {"self": memory(), "bank_id": "b", "profile": PROFILE},
     "hindsight_memory.HindsightMemory.wait_for_observations": lambda: {
         "self": memory(),

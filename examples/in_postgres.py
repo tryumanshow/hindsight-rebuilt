@@ -13,7 +13,7 @@ model = open_model("claude-haiku-5-5", via="claude-code")
 limits = {"connect_timeout": 5, "options": "-c statement_timeout=30s"}
 with ConnectionPool(os.environ["HINDSIGHT_DSN"], kwargs=limits, open=True) as pool, open_memory(model, pool) as memory:
     if sys.argv[1:] == ["tell"]:
-        memory.set_profile("work", BankProfile("Marvin"))
+        memory.create_bank("work", BankProfile("Marvin"))
         said = Conversation("Alice: I moved from Berlin to Lisbon.", datetime(2024, 3, 1, tzinfo=UTC))
         print("Stored facts:", len(memory.retain("work", said).facts))
     else:
