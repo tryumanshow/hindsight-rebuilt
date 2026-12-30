@@ -1,0 +1,14 @@
+{
+ "case": "keywords-limit",
+ "input": {
+  "call": "store.in_process.InProcessMemoryStore.search_by_keywords",
+  "args": {
+   "query": "piano",
+   "limit": 1,
+   "facts": {
+    "p": "piano piano",
+    "q": "piano lesson today at the old school"
+   }
+  }
+ }
+}

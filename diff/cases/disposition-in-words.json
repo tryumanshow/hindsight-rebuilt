@@ -1,0 +1,145 @@
+{
+ "case": "disposition-in-words",
+ "input": {
+  "call": "cara.verbalization.describe_disposition",
+  "args": {
+   "dispositions": [
+    {
+     "skepticism": 1,
+     "literalism": 1,
+     "empathy": 1
+    },
+    {
+     "skepticism": 1,
+     "literalism": 1,
+     "empathy": 3
+    },
+    {
+     "skepticism": 1,
+     "literalism": 1,
+     "empathy": 5
+    },
+    {
+     "skepticism": 1,
+     "literalism": 3,
+     "empathy": 1
+    },
+    {
+     "skepticism": 1,
+     "literalism": 3,
+     "empathy": 3
+    },
+    {
+     "skepticism": 1,
+     "literalism": 3,
+     "empathy": 5
+    },
+    {
+     "skepticism": 1,
+     "literalism": 5,
+     "empathy": 1
+    },
+    {
+     "skepticism": 1,
+     "literalism": 5,
+     "empathy": 3
+    },
+    {
+     "skepticism": 1,
+     "literalism": 5,
+     "empathy": 5
+    },
+    {
+     "skepticism": 3,
+     "literalism": 1,
+     "empathy": 1
+    },
+    {
+     "skepticism": 3,
+     "literalism": 1,
+     "empathy": 3
+    },
+    {
+     "skepticism": 3,
+     "literalism": 1,
+     "empathy": 5
+    },
+    {
+     "skepticism": 3,
+     "literalism": 3,
+     "empathy": 1
+    },
+    {
+     "skepticism": 3,
+     "literalism": 3,
+     "empathy": 3
+    },
+    {
+     "skepticism": 3,
+     "literalism": 3,
+     "empathy": 5
+    },
+    {
+     "skepticism": 3,
+     "literalism": 5,
+     "empathy": 1
+    },
+    {
+     "skepticism": 3,
+     "literalism": 5,
+     "empathy": 3
+    },
+    {
+     "skepticism": 3,
+     "literalism": 5,
+     "empathy": 5
+    },
+    {
+     "skepticism": 5,
+     "literalism": 1,
+     "empathy": 1
+    },
+    {
+     "skepticism": 5,
+     "literalism": 1,
+     "empathy": 3
+    },
+    {
+     "skepticism": 5,
+     "literalism": 1,
+     "empathy": 5
+    },
+    {
+     "skepticism": 5,
+     "literalism": 3,
+     "empathy": 1
+    },
+    {
+     "skepticism": 5,
+     "literalism": 3,
+     "empathy": 3
+    },
+    {
+     "skepticism": 5,
+     "literalism": 3,
+     "empathy": 5
+    },
+    {
+     "skepticism": 5,
+     "literalism": 5,
+     "empathy": 1
+    },
+    {
+     "skepticism": 5,
+     "literalism": 5,
+     "empathy": 3
+    },
+    {
+     "skepticism": 5,
+     "literalism": 5,
+     "empathy": 5
+    }
+   ]
+  }
+ }
+}

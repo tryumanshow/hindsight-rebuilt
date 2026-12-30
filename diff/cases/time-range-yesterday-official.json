@@ -1,0 +1,11 @@
+{
+ "case": "time-range-yesterday-official",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "What happened yesterday?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "official"
+  }
+ }
+}

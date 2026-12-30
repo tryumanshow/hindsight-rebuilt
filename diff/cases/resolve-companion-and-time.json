@@ -1,0 +1,30 @@
+{
+ "case": "resolve-companion-and-time",
+ "input": {
+  "call": "graph.entity_resolution.resolve_mention",
+  "args": {
+   "mention": {
+    "name": "Alice",
+    "seen_at": "2024-06-10T00:00:00+00:00",
+    "companions": [
+     "Bob Park"
+    ]
+   },
+   "known": [
+    {
+     "name": "Alice Chen",
+     "last_seen": "2024-06-10T00:00:00+00:00",
+     "companions": [
+      "Bob Park"
+     ]
+    },
+    {
+     "name": "Dan Oh",
+     "last_seen": "2024-06-10T00:00:00+00:00",
+     "companions": []
+    }
+   ],
+   "fidelity": "paper"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "case": "token-budget-one-short",
+ "input": {
+  "call": "ranking.fusion.fit_token_budget",
+  "args": {
+   "words": [
+    5,
+    5,
+    5
+   ],
+   "budget": 9
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "case": "spread-two-paths",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.9,
+    "b": 0.6
+   },
+   "links": [
+    [
+     "a",
+     "x",
+     "temporal",
+     0.4
+    ],
+    [
+     "b",
+     "x",
+     "causes",
+     0.9
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

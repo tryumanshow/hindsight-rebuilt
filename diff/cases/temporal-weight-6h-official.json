@@ -1,0 +1,13 @@
+{
+ "case": "temporal-weight-6h-official",
+ "input": {
+  "call": "graph.links.temporal_weight",
+  "args": {
+   "gap_hours": 6,
+   "fidelity": "official"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

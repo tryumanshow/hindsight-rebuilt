@@ -1,0 +1,17 @@
+{
+ "case": "observe-nothing-found",
+ "input": {
+  "call": "tempr.observations.ObservationWriter.refresh_entity",
+  "args": {
+   "entity": "Alice Chen",
+   "statements": [],
+   "facts": [
+    {
+     "id": "f0",
+     "text": "tag0 Alice Chen was mentioned",
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    }
+   ]
+  }
+ }
+}

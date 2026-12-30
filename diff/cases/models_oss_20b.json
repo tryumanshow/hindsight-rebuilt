@@ -1,0 +1,11 @@
+{
+ "case": "models_oss_20b",
+ "input": {
+  "call": "app.command.benchmark_models",
+  "args": {
+   "memory": "GPT-OSS-20b",
+   "answer": "GPT-OSS-20b",
+   "judge": "GPT-OSS-120b"
+  }
+ }
+}

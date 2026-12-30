@@ -1,0 +1,55 @@
+{
+ "case": "opinion-weaken",
+ "input": {
+  "call": "cara.opinions.OpinionKeeper.reinforce",
+  "args": {
+   "fact": {
+    "id": "news",
+    "text": "tagnews Lisbon opened a museum",
+    "vector": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "network": "world",
+    "entities": [
+     "Lisbon"
+    ],
+    "mentioned_at": "2024-06-19T12:00:00+00:00"
+   },
+   "opinions": [
+    {
+     "id": "shared",
+     "text": "tagshared I think so",
+     "vector": [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "opinion",
+     "confidence": 0.6,
+     "entities": [
+      "Lisbon"
+     ],
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    }
+   ],
+   "assessment": "weaken",
+   "revised": null,
+   "official_answer": {
+    "action": "update",
+    "reasoning": "doubts",
+    "new_confidence": 0.5
+   }
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

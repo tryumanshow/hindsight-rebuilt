@@ -1,0 +1,30 @@
+{
+ "case": "spread-caused_by",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.6
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "caused_by",
+     0.7
+    ],
+    [
+     "b",
+     "c",
+     "semantic",
+     0.9
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

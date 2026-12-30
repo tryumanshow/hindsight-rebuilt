@@ -1,0 +1,30 @@
+{
+ "case": "observe-summary",
+ "input": {
+  "call": "tempr.observations.ObservationWriter.refresh_entity",
+  "args": {
+   "entity": "Alice Chen",
+   "statements": [
+    "Alice Chen paints.",
+    "Alice Chen lives in Lisbon."
+   ],
+   "facts": [
+    {
+     "id": "f0",
+     "text": "tag0 Alice Chen paints picture 0",
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    },
+    {
+     "id": "f1",
+     "text": "tag1 Alice Chen paints picture 1",
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    },
+    {
+     "id": "f2",
+     "text": "tag2 Alice Chen paints picture 2",
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    }
+   ]
+  }
+ }
+}

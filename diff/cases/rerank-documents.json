@@ -1,0 +1,77 @@
+{
+ "case": "rerank-documents",
+ "input": {
+  "call": "tempr.retrieval.Recaller.recall",
+  "args": {
+   "facts": [
+    {
+     "id": "a",
+     "text": "taga violin concert",
+     "vector": [
+      0.9,
+      0.4358898943540673,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2022-06-05T00:00:00+00:00",
+      "2022-06-05T00:00:00+00:00"
+     ],
+     "context": "music chat"
+    },
+    {
+     "id": "b",
+     "text": "tagb violin shop",
+     "vector": [
+      0.8,
+      0.0,
+      0.5999999999999999,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": null
+    }
+   ],
+   "query": "violin",
+   "query_vector": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rerank": [
+    [
+     "taga",
+     6.0
+    ],
+    [
+     "tagb",
+     0.0
+    ],
+    [
+     "tagc",
+     -6.0
+    ]
+   ],
+   "token_budget": 1000,
+   "asked_at": "2024-06-19T12:00:00+00:00",
+   "networks": [
+    "world",
+    "experience",
+    "opinion"
+   ],
+   "show": [
+    "documents"
+   ]
+  }
+ }
+}

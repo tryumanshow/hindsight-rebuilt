@@ -1,0 +1,30 @@
+{
+ "case": "spread-weak-and-distant",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.9
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "semantic",
+     0.71
+    ],
+    [
+     "a",
+     "c",
+     "temporal",
+     0.35
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

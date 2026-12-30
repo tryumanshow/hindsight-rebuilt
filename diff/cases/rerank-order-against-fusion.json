@@ -1,0 +1,95 @@
+{
+ "case": "rerank-order-against-fusion",
+ "input": {
+  "call": "tempr.retrieval.Recaller.recall",
+  "args": {
+   "facts": [
+    {
+     "id": "fused-first",
+     "text": "taga violin violin",
+     "vector": [
+      0.95,
+      0.31224989991991997,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    },
+    {
+     "id": "fused-last",
+     "text": "tagb viola",
+     "vector": [
+      0.35,
+      0.0,
+      0.9367496997597597,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    },
+    {
+     "id": "other",
+     "text": "tagc violin",
+     "vector": [
+      0.7,
+      0.0,
+      0.0,
+      0.714142842854285,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    }
+   ],
+   "query": "violin",
+   "query_vector": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rerank": [
+    [
+     "taga",
+     1.0
+    ],
+    [
+     "tagb",
+     1.2
+    ],
+    [
+     "tagc",
+     0.9
+    ]
+   ],
+   "token_budget": 1000,
+   "asked_at": "2024-06-19T12:00:00+00:00",
+   "networks": [
+    "world"
+   ],
+   "show": [
+    "ids"
+   ]
+  }
+ }
+}

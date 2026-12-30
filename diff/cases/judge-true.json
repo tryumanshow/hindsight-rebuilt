@@ -1,0 +1,17 @@
+{
+ "case": "judge-true",
+ "input": {
+  "call": "evaluation.judging.judge_answer",
+  "args": {
+   "question": "Where does Alice live?",
+   "answer": "Lisbon",
+   "response": "In Lisbon.",
+   "category": "single-session-user",
+   "verdict": true,
+   "asked_at": "2024-06-19T12:00:00+00:00"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

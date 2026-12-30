@@ -1,0 +1,21 @@
+{
+ "case": "entity-links-60-facts-official",
+ "input": {
+  "call": "graph.links.entity_links",
+  "args": {
+   "entities": [
+    "Alice"
+   ],
+   "same_entity": {
+    "count": 60,
+    "entities": [
+     "Alice"
+    ]
+   },
+   "fidelity": "official"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "case": "models_gemini_3_judge_unset",
+ "input": {
+  "call": "app.command.benchmark_models",
+  "args": {
+   "memory": "GPT-OSS-120b",
+   "answer": "Gemini-3 Pro",
+   "judge": null
+  }
+ }
+}

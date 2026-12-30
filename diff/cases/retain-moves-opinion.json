@@ -1,0 +1,92 @@
+{
+ "case": "retain-moves-opinion",
+ "input": {
+  "call": "engine.memory.HindsightMemory.retain",
+  "args": {
+   "transcript": "Alice told me about her trip.",
+   "mentioned_at": "2024-06-19T12:00:00+00:00",
+   "context": "travel chat",
+   "embed": [
+    [
+     "tagtrip",
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagphoto",
+     [
+      0,
+      0.8,
+      0.6
+     ]
+    ],
+    [
+     "tagjob",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "answer": [
+    {
+     "what": "tagtrip happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "conversation",
+     "entities": [
+      {
+       "text": "Lisbon",
+       "entity_type": "PERSON"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "belief",
+     "text": "tagbelief I think Lisbon is lovely",
+     "vector": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "network": "opinion",
+     "confidence": 0.6,
+     "entities": [
+      "Lisbon"
+     ],
+     "mentioned_at": "2020-03-01T00:00:00+00:00"
+    }
+   ],
+   "assessment": "reinforce",
+   "official_answer": {
+    "action": "update",
+    "reasoning": "agrees",
+    "new_confidence": 0.75
+   },
+   "show": [
+    "opinions"
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

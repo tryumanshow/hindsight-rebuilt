@@ -1,0 +1,15 @@
+{
+ "case": "time-rules-before-model",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "What happened yesterday?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "paper",
+   "fallback": [
+    "2001-01-01T00:00:00+00:00",
+    "2001-01-02T00:00:00+00:00"
+   ]
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "case": "rrf-four-lists",
+ "input": {
+  "call": "ranking.fusion.fuse_rankings",
+  "args": {
+   "rankings": [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "b",
+     "a",
+     "d"
+    ],
+    [
+     "c",
+     "b"
+    ],
+    [
+     "e"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-05,
+  "ties_by": "score"
+ }
+}

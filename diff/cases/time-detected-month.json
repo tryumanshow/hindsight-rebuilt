@@ -1,0 +1,12 @@
+{
+ "case": "time-detected-month",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "What did Alice do in June 2024?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "paper",
+   "show": "detected"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+# PostgreSQL with pgvector, because the official retrieval and retain code is mostly SQL.
+FROM pgvector/pgvector:pg17
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv && rm -rf /var/lib/apt/lists/*
+RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir \
+    asyncpg python-dotenv openai "pydantic>=2" rich langchain-text-splitters httpx python-dateutil \
+    "sqlalchemy>=2.0.44,<2.1" alembic pgvector greenlet psycopg2-binary tiktoken "dateparser==1.5.1" google-genai numpy
+ENV PATH=/venv/bin:/usr/lib/postgresql/17/bin:/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
+COPY official/ /work/official/
+COPY diff/ /work/diff/
+USER postgres
+WORKDIR /tmp
+ENTRYPOINT []

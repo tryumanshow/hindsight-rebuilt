@@ -1,0 +1,36 @@
+{
+ "case": "spread-visit-limit",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.9
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "semantic",
+     0.9
+    ],
+    [
+     "a",
+     "c",
+     "semantic",
+     0.8
+    ],
+    [
+     "b",
+     "d",
+     "semantic",
+     0.9
+    ]
+   ],
+   "visit_limit": 2,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

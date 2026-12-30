@@ -1,0 +1,66 @@
+{
+ "case": "spread-random-tree-1",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "n0": 0.75
+   },
+   "links": [
+    [
+     "n0",
+     "n1",
+     "enables",
+     0.642
+    ],
+    [
+     "n0",
+     "n2",
+     "temporal",
+     0.568
+    ],
+    [
+     "n0",
+     "n3",
+     "causes",
+     0.681
+    ],
+    [
+     "n1",
+     "n4",
+     "temporal",
+     0.686
+    ],
+    [
+     "n3",
+     "n5",
+     "semantic",
+     0.572
+    ],
+    [
+     "n1",
+     "n6",
+     "semantic",
+     0.449
+    ],
+    [
+     "n2",
+     "n7",
+     "semantic",
+     0.325
+    ],
+    [
+     "n3",
+     "n8",
+     "temporal",
+     0.806
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

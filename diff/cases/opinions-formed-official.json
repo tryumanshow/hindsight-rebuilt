@@ -1,0 +1,41 @@
+{
+ "case": "opinions-formed-official",
+ "input": {
+  "call": "cara.opinions.form_opinions",
+  "args": {
+   "query": "Is remote work good?",
+   "answer": "I think it helps.",
+   "opinions": [
+    {
+     "opinion": "tagremote I think remote work helps focus because there are fewer interruptions",
+     "confidence": 0.8,
+     "reasoning": "fewer interruptions"
+    },
+    {
+     "opinion": "tagtea I believe tea is better than coffee",
+     "confidence": 0.35,
+     "reasoning": "taste"
+    },
+    {
+     "opinion": "The speaker believes that tea is better",
+     "confidence": 0.6,
+     "reasoning": "taste"
+    },
+    {
+     "opinion": "They thinks walks help",
+     "confidence": 0.7,
+     "reasoning": "health"
+    },
+    {
+     "opinion": "I think Alice is reliable",
+     "confidence": 0.9,
+     "reasoning": "on time"
+    }
+   ],
+   "fidelity": "official"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

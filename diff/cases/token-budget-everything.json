@@ -1,0 +1,14 @@
+{
+ "case": "token-budget-everything",
+ "input": {
+  "call": "ranking.fusion.fit_token_budget",
+  "args": {
+   "words": [
+    1,
+    2,
+    3
+   ],
+   "budget": 100
+  }
+ }
+}

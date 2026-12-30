@@ -1,0 +1,16 @@
+{
+ "case": "keywords-rare-word",
+ "input": {
+  "call": "store.in_process.InProcessMemoryStore.search_by_keywords",
+  "args": {
+   "query": "garden saxophone",
+   "limit": 3,
+   "facts": {
+    "g1": "garden garden garden walk",
+    "g2": "garden party",
+    "g3": "garden tools",
+    "s": "saxophone lesson with a very patient neighbour"
+   }
+  }
+ }
+}

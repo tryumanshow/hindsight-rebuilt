@@ -1,0 +1,15 @@
+{
+ "case": "profile-round-trip",
+ "input": {
+  "call": "engine.memory.HindsightMemory.get_profile",
+  "args": {
+   "name": "Ana",
+   "disposition": {
+    "skepticism": 5,
+    "literalism": 1,
+    "empathy": 4
+   },
+   "background": "I am a translator."
+  }
+ }
+}

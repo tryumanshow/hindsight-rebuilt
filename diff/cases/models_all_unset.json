@@ -1,0 +1,11 @@
+{
+ "case": "models_all_unset",
+ "input": {
+  "call": "app.command.benchmark_models",
+  "args": {
+   "memory": null,
+   "answer": null,
+   "judge": null
+  }
+ }
+}

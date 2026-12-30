@@ -1,0 +1,15 @@
+{
+ "case": "keywords-only-matching",
+ "input": {
+  "call": "store.in_process.InProcessMemoryStore.search_by_keywords",
+  "args": {
+   "query": "marathon training",
+   "limit": 10,
+   "facts": {
+    "both": "marathon training plan",
+    "one": "marathon tickets sold",
+    "none": "soup recipe book"
+   }
+  }
+ }
+}

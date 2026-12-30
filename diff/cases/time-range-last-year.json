@@ -1,0 +1,11 @@
+{
+ "case": "time-range-last-year",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "Where did we travel last year?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "paper"
+  }
+ }
+}

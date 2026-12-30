@@ -1,0 +1,11 @@
+{
+ "case": "trait-literalism-5",
+ "input": {
+  "call": "core.profile.Disposition",
+  "args": {
+   "skepticism": 3,
+   "literalism": 5,
+   "empathy": 3
+  }
+ }
+}

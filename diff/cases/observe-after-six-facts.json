@@ -1,0 +1,189 @@
+{
+ "case": "observe-after-six-facts",
+ "input": {
+  "call": "engine.memory.HindsightMemory.retain",
+  "args": {
+   "transcript": "Alice told me about her trip.",
+   "mentioned_at": "2024-06-19T12:00:00+00:00",
+   "context": "travel chat",
+   "embed": [
+    [
+     "tagvisit0",
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagvisit1",
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagvisit2",
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagvisit3",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagvisit4",
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagvisit5",
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ]
+    ]
+   ],
+   "answer": [
+    {
+     "what": "tagvisit0 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2010-05-01T00:00:00Z"
+    },
+    {
+     "what": "tagvisit1 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2011-05-01T00:00:00Z"
+    },
+    {
+     "what": "tagvisit2 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2012-05-01T00:00:00Z"
+    },
+    {
+     "what": "tagvisit3 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2013-05-01T00:00:00Z"
+    },
+    {
+     "what": "tagvisit4 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2014-05-01T00:00:00Z"
+    },
+    {
+     "what": "tagvisit5 happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Alice Chen",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2015-05-01T00:00:00Z"
+    }
+   ],
+   "statements": [
+    "Alice Chen travels every year."
+   ],
+   "show": [
+    "observations"
+   ]
+  }
+ }
+}

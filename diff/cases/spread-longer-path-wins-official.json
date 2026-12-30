@@ -1,0 +1,36 @@
+{
+ "case": "spread-longer-path-wins-official",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.9
+   },
+   "links": [
+    [
+     "a",
+     "x",
+     "temporal",
+     0.35
+    ],
+    [
+     "a",
+     "b",
+     "semantic",
+     0.95
+    ],
+    [
+     "b",
+     "x",
+     "causes",
+     1.0
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "official"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

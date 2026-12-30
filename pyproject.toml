@@ -1,0 +1,74 @@
+[project]
+name = "hindsight-memory"
+version = "0.1.0"
+description = "A memory for agents that retains, recalls and reflects, after the paper Hindsight is 20/20"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Seungwoo Ryu" }]
+keywords = ["agent-memory", "long-term-memory", "retrieval", "knowledge-graph", "llm", "locomo", "longmemeval"]
+dependencies = [
+    "anthropic>=2.25.0",
+    "dateparser>=1.5.1",
+    "numpy>=2.5.5",
+    "openai>=3.76.1",
+    "pgvector>=0.5.1",
+    "psycopg[binary,pool]>=3.3.11",
+    "pydantic>=2.14.4",
+    "python-dateutil>=4.0.0",
+    "rapidfuzz>=4.0.1",
+    "tiktoken>=0.14.0",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2512.12818"
+Repository = "https://github.com/tryumanshow/hindsight-rebuilt"
+
+[project.scripts]
+hindsight-memory = "hindsight_memory.app.command:main"
+
+[project.optional-dependencies]
+models = [
+    "sentence-transformers>=6.3.0",
+    "transformers>=5.27.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "coverage>=7.18.1",
+    "hypothesis>=6.179.0",
+    "mypy>=2.5.0",
+    "pip-audit>=2.10.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "types-dateparser>=1.5.0.20261223",
+    "types-python-dateutil>=2.9.0.20261223",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["tests/arch", "tests/spec", "tests/verify"]
+
+[tool.mypy]
+strict = true
+enable_error_code = ["explicit-override"]
+packages = ["hindsight_memory"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source_pkgs = ["hindsight_memory"]
+
+[tool.coverage.report]
+fail_under = 95
+
+[tool.bandit]
+# B404 and B603: the only commands started are `claude` and `codex`, without a shell. B608: only constants are
+# put into SQL text, every value is a parameter.
+skips = ["B404", "B603", "B608"]

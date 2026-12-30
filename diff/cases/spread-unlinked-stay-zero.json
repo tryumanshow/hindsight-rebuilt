@@ -1,0 +1,30 @@
+{
+ "case": "spread-unlinked-stay-zero",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.8
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "semantic",
+     1.0
+    ],
+    [
+     "x",
+     "y",
+     "semantic",
+     1.0
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

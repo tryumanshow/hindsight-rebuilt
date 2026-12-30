@@ -1,0 +1,11 @@
+{
+ "case": "trait-empathy-1",
+ "input": {
+  "call": "core.profile.Disposition",
+  "args": {
+   "skepticism": 3,
+   "literalism": 3,
+   "empathy": 1
+  }
+ }
+}

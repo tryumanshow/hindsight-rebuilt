@@ -1,0 +1,12 @@
+{
+ "case": "time-detected-none-event",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "Where did Alice live before the big flood?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "paper",
+   "show": "detected"
+  }
+ }
+}

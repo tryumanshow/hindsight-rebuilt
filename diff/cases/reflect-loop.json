@@ -1,0 +1,130 @@
+{
+ "case": "reflect-loop",
+ "input": {
+  "call": "engine.memory.HindsightMemory.reflect",
+  "args": {
+   "facts": [
+    {
+     "id": "fact",
+     "text": "tagfact violin concert downtown",
+     "vector": [
+      0.95,
+      0.31224989991991997,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ],
+     "entities": [
+      "Violin"
+     ]
+    },
+    {
+     "id": "own",
+     "text": "tagown violin lesson I gave",
+     "vector": [
+      0.8,
+      0.0,
+      0.5999999999999999,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "experience",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    },
+    {
+     "id": "view",
+     "text": "tagview I think violin practice pays off",
+     "vector": [
+      0.7,
+      0.0,
+      0.0,
+      0.714142842854285,
+      0.0,
+      0.0
+     ],
+     "network": "opinion",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    }
+   ],
+   "profile": {
+    "name": "Ana",
+    "disposition": {
+     "skepticism": 5,
+     "literalism": 1,
+     "empathy": 4
+    },
+    "background": "I am a translator."
+   },
+   "query": "violin",
+   "query_vector": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "answer": "I would practise the Violin daily.",
+   "rerank": [
+    [
+     "tagfact",
+     6.0
+    ],
+    [
+     "tagown",
+     3.0
+    ],
+    [
+     "tagview",
+     0.0
+    ]
+   ],
+   "embed": [
+    [
+     "tagnew",
+     [
+      0.6,
+      0.0,
+      0.0,
+      0.0,
+      0.8,
+      0.0
+     ]
+    ]
+   ],
+   "opinion_entities": [
+    "Violin"
+   ],
+   "opinions": [
+    {
+     "opinion": "tagnew I think daily Violin practice matters",
+     "confidence": 1.0,
+     "reasoning": "progress"
+    }
+   ],
+   "show": [
+    "answer",
+    "calls",
+    "in_prompt",
+    "prompt_has",
+    "opinions"
+   ]
+  }
+ }
+}

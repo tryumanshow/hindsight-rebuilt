@@ -1,0 +1,18 @@
+{
+ "case": "spread-entries-only",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.9,
+    "b": 0.6
+   },
+   "links": [],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

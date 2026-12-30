@@ -1,0 +1,12 @@
+{
+ "case": "time-detected-none",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "What is Alice's favourite colour?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "paper",
+   "show": "detected"
+  }
+ }
+}

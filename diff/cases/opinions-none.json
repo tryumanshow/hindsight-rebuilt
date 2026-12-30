@@ -1,0 +1,12 @@
+{
+ "case": "opinions-none",
+ "input": {
+  "call": "cara.opinions.form_opinions",
+  "args": {
+   "query": "When is lunch?",
+   "answer": "At noon.",
+   "opinions": [],
+   "fidelity": "paper"
+  }
+ }
+}

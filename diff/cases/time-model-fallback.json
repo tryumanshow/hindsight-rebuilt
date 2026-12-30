@@ -1,0 +1,15 @@
+{
+ "case": "time-model-fallback",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "What did Alice do during her first semester?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fallback": [
+    "2023-03-01T00:00:00+00:00",
+    "2023-05-31T00:00:00+00:00"
+   ],
+   "fidelity": "paper"
+  }
+ }
+}

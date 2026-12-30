@@ -1,0 +1,36 @@
+{
+ "case": "spread-stops-at-minimum",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.5
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "temporal",
+     0.3
+    ],
+    [
+     "b",
+     "c",
+     "temporal",
+     0.8
+    ],
+    [
+     "a",
+     "e",
+     "temporal",
+     0.2
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "case": "entity-links-shared",
+ "input": {
+  "call": "graph.links.entity_links",
+  "args": {
+   "entities": [
+    "Alice",
+    "Bob"
+   ],
+   "fidelity": "paper",
+   "others": {
+    "both": [
+     "Alice",
+     "Bob"
+    ],
+    "one": [
+     "Alice"
+    ],
+    "none": [
+     "Carol"
+    ]
+   }
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

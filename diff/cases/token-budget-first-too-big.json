@@ -1,0 +1,13 @@
+{
+ "case": "token-budget-first-too-big",
+ "input": {
+  "call": "ranking.fusion.fit_token_budget",
+  "args": {
+   "words": [
+    20,
+    1
+   ],
+   "budget": 10
+  }
+ }
+}

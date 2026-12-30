@@ -1,0 +1,30 @@
+{
+ "case": "spread-entity-multiplier-official",
+ "input": {
+  "call": "graph.activation.spread_activation",
+  "args": {
+   "entries": {
+    "a": 0.8
+   },
+   "links": [
+    [
+     "a",
+     "b",
+     "entity",
+     1.0
+    ],
+    [
+     "b",
+     "c",
+     "semantic",
+     0.75
+    ]
+   ],
+   "visit_limit": 100,
+   "fidelity": "official"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

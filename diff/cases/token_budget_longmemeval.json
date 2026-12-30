@@ -1,0 +1,9 @@
+{
+ "case": "token_budget_longmemeval",
+ "input": {
+  "call": "app.command.benchmark_token_budget",
+  "args": {
+   "benchmark": "longmemeval"
+  }
+ }
+}

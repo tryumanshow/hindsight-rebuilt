@@ -1,0 +1,11 @@
+{
+ "case": "time-range-spanish-official",
+ "input": {
+  "call": "timeline.date_ranges.DateRangeParser.find_range",
+  "args": {
+   "query": "¿Qué hice ayer?",
+   "now": "2024-06-19T12:00:00+00:00",
+   "fidelity": "official"
+  }
+ }
+}

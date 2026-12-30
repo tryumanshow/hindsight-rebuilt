@@ -1,0 +1,42 @@
+{
+ "case": "extract-absolute-dates",
+ "input": {
+  "call": "tempr.extraction.FactExtractor.extract_facts",
+  "args": {
+   "transcript": "Alice: My roommate Emily got married last week because she found the right person.",
+   "mentioned_at": "2024-06-19T12:00:00+00:00",
+   "context": "chat",
+   "fidelity": "paper",
+   "answer": [
+    {
+     "what": "tagwedding Emily, the roommate of Alice, got married",
+     "when": "last week",
+     "where": "N/A",
+     "who": "Emily (roommate of Alice)",
+     "why": "because she found the right person",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Emily",
+       "entity_type": "PERSON"
+      },
+      {
+       "text": "Alice",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2024-06-10T00:00:00Z",
+     "occurred_end": "2024-06-16T00:00:00Z"
+    }
+   ],
+   "show": [
+    "occurred",
+    "prompt"
+   ],
+   "prompt_words": {
+    "date": "2024-06-19"
+   }
+  }
+ }
+}

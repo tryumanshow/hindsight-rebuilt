@@ -1,0 +1,20 @@
+{
+ "case": "temporal-score-edge",
+ "input": {
+  "call": "ranking.channels.temporal_score",
+  "args": {
+   "fact": [
+    "2024-06-01T00:00:00+00:00",
+    "2024-06-01T00:00:00+00:00"
+   ],
+   "period": [
+    "2024-06-01T00:00:00+00:00",
+    "2024-06-29T00:00:00+00:00"
+   ],
+   "fidelity": "paper"
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "case": "profile-default",
+ "input": {
+  "call": "engine.memory.HindsightMemory.get_profile",
+  "args": {
+   "name": "fresh-bank"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "case": "causal-link-caused_by",
+ "input": {
+  "call": "graph.links.causal_link",
+  "args": {
+   "relation": "caused_by",
+   "strength": 1.0
+  }
+ },
+ "compare": {
+  "abs": 1e-05
+ }
+}

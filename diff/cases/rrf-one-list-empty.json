@@ -1,0 +1,23 @@
+{
+ "case": "rrf-one-list-empty",
+ "input": {
+  "call": "ranking.fusion.fuse_rankings",
+  "args": {
+   "rankings": [
+    [
+     "a",
+     "b"
+    ],
+    [],
+    [
+     "b"
+    ],
+    []
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-05,
+  "ties_by": "score"
+ }
+}

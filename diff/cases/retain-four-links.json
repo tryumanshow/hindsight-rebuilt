@@ -1,0 +1,89 @@
+{
+ "case": "retain-four-links",
+ "input": {
+  "call": "engine.memory.HindsightMemory.retain",
+  "args": {
+   "transcript": "Alice told me about her trip.",
+   "mentioned_at": "2024-06-19T12:00:00+00:00",
+   "context": "travel chat",
+   "embed": [
+    [
+     "tagtrip",
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    [
+     "tagphoto",
+     [
+      0,
+      0.8,
+      0.6
+     ]
+    ],
+    [
+     "tagjob",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "answer": [
+    {
+     "what": "tagtrip happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Lisbon",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2024-03-01T00:00:00Z",
+     "occurred_end": "2024-03-01T00:00:00Z",
+     "causal_relations": [
+      {
+       "target_fact_index": 1,
+       "relation_type": "causes",
+       "strength": 1.0
+      }
+     ]
+    },
+    {
+     "what": "tagphoto happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "event",
+     "entities": [
+      {
+       "text": "Lisbon",
+       "entity_type": "PERSON"
+      }
+     ],
+     "occurred_start": "2024-03-01T00:00:00Z",
+     "occurred_end": "2024-03-01T00:00:00Z"
+    }
+   ],
+   "show": [
+    "links"
+   ]
+  }
+ }
+}

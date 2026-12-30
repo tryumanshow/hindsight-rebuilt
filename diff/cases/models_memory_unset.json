@@ -1,0 +1,11 @@
+{
+ "case": "models_memory_unset",
+ "input": {
+  "call": "app.command.benchmark_models",
+  "args": {
+   "memory": null,
+   "answer": "GPT-OSS-20b",
+   "judge": "GPT-OSS-120b"
+  }
+ }
+}

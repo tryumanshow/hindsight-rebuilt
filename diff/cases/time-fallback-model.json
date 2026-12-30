@@ -1,0 +1,7 @@
+{
+ "case": "time-fallback-model",
+ "input": {
+  "call": "core.config.TEMPORAL_FALLBACK_MODEL",
+  "args": {}
+ }
+}

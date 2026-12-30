@@ -1,0 +1,29 @@
+{
+ "case": "rrf-other-constant",
+ "input": {
+  "call": "ranking.fusion.fuse_rankings",
+  "args": {
+   "rankings": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "c",
+     "a"
+    ],
+    [
+     "b"
+    ],
+    [
+     "a"
+    ]
+   ],
+   "rrf_k": 1
+  }
+ },
+ "compare": {
+  "abs": 1e-05,
+  "ties_by": "score"
+ }
+}

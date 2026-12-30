@@ -1,0 +1,25 @@
+{
+ "case": "resolve-ratio-with-companion-official",
+ "input": {
+  "call": "graph.entity_resolution.resolve_mention",
+  "args": {
+   "mention": {
+    "name": "Al",
+    "seen_at": "2024-06-10T00:00:00+00:00",
+    "companions": [
+     "Bob"
+    ]
+   },
+   "known": [
+    {
+     "name": "Alexandria",
+     "last_seen": "2024-06-10T00:00:00+00:00",
+     "companions": [
+      "Bob"
+     ]
+    }
+   ],
+   "fidelity": "official"
+  }
+ }
+}

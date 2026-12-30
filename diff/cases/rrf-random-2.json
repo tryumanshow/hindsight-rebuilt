@@ -1,0 +1,44 @@
+{
+ "case": "rrf-random-2",
+ "input": {
+  "call": "ranking.fusion.fuse_rankings",
+  "args": {
+   "rankings": [
+    [
+     "m10",
+     "m5",
+     "m7"
+    ],
+    [
+     "m6",
+     "m7",
+     "m8",
+     "m3",
+     "m5",
+     "m10",
+     "m9",
+     "m1"
+    ],
+    [
+     "m10",
+     "m6",
+     "m2"
+    ],
+    [
+     "m9",
+     "m1",
+     "m2",
+     "m0",
+     "m7",
+     "m4",
+     "m8",
+     "m5"
+    ]
+   ]
+  }
+ },
+ "compare": {
+  "abs": 1e-05,
+  "ties_by": "score"
+ }
+}

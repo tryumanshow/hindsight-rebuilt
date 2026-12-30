@@ -1,0 +1,7 @@
+{
+ "case": "reranker-model",
+ "input": {
+  "call": "core.config.RERANKER_MODEL",
+  "args": {}
+ }
+}

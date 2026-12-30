@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it, and cite the paper it implements."
+type: software
+title: "hindsight-memory"
+authors:
+  - family-names: "Ryu"
+    given-names: "Seungwoo"
+    website: "https://github.com/tryumanshow"
+references:
+  - type: article
+    title: "Hindsight is 20/20: Building Agent Memory that Retains, Recalls, and Reflects"
+    authors:
+      - family-names: "Latimer"
+        given-names: "Chris"
+      - family-names: "Boschi"
+        given-names: "Nicoló"
+      - family-names: "Neeser"
+        given-names: "Andrew"
+      - family-names: "Bartholomew"
+        given-names: "Chris"
+      - family-names: "Srivastava"
+        given-names: "Gaurav"
+      - family-names: "Wang"
+        given-names: "Xuan"
+      - family-names: "Ramakrishnan"
+        given-names: "Naren"
+    year: 2025
+    url: "https://arxiv.org/abs/2512.12818"
+    identifiers:
+      - type: other
+        value: "arXiv:2512.12818"

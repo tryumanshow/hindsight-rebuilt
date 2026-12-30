@@ -1,0 +1,40 @@
+{
+ "case": "extract-entity-types",
+ "input": {
+  "call": "tempr.extraction.FactExtractor.extract_facts",
+  "args": {
+   "transcript": "Alice: My roommate Emily got married last week because she found the right person.",
+   "mentioned_at": "2024-06-19T12:00:00+00:00",
+   "context": "chat",
+   "fidelity": "paper",
+   "answer": [
+    {
+     "what": "tagx happened",
+     "when": "N/A",
+     "where": "N/A",
+     "who": "N/A",
+     "why": "N/A",
+     "fact_type": "world",
+     "fact_kind": "conversation",
+     "entities": [
+      {
+       "text": "Emily",
+       "entity_type": "PERSON"
+      },
+      {
+       "text": "Google",
+       "entity_type": "ORGANIZATION"
+      },
+      {
+       "text": "Paris",
+       "entity_type": "LOCATION"
+      }
+     ]
+    }
+   ],
+   "show": [
+    "entities"
+   ]
+  }
+ }
+}

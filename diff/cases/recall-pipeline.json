@@ -1,0 +1,97 @@
+{
+ "case": "recall-pipeline",
+ "input": {
+  "call": "tempr.retrieval.Recaller.recall",
+  "args": {
+   "facts": [
+    {
+     "id": "best",
+     "text": "taga violin concert downtown",
+     "vector": [
+      0.95,
+      0.31224989991991997,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "world",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    },
+    {
+     "id": "second",
+     "text": "tagb violin repair shop",
+     "vector": [
+      0.8,
+      0.0,
+      0.5999999999999999,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "network": "experience",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    },
+    {
+     "id": "third",
+     "text": "tagc violin strings are expensive",
+     "vector": [
+      0.6,
+      0.0,
+      0.0,
+      0.8,
+      0.0,
+      0.0
+     ],
+     "network": "opinion",
+     "mentioned_at": "2020-03-01T00:00:00+00:00",
+     "occurred": [
+      "2020-03-01T00:00:00+00:00",
+      "2020-03-01T00:00:00+00:00"
+     ]
+    }
+   ],
+   "query": "violin",
+   "query_vector": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rerank": [
+    [
+     "taga",
+     6.0
+    ],
+    [
+     "tagb",
+     0.0
+    ],
+    [
+     "tagc",
+     -6.0
+    ]
+   ],
+   "token_budget": 1000,
+   "asked_at": "2024-06-19T12:00:00+00:00",
+   "networks": [
+    "world",
+    "experience",
+    "opinion"
+   ],
+   "show": [
+    "ids"
+   ]
+  }
+ }
+}

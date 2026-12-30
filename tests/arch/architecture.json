@@ -1,0 +1,183 @@
+{
+ "architecture": {
+  "exceptions": [],
+  "limits": {
+   "function_lines": 80,
+   "module_lines": 500,
+   "modules_per_dir": 12
+  },
+  "packages": [
+   "hindsight_memory"
+  ],
+  "units": [
+   {
+    "may_use": [],
+    "name": "core",
+    "path": "hindsight_memory.core",
+    "role": "Records, profile, constants, errors, argument checks and the contracts to the outside. No method logic, no IO.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "graph",
+    "path": "hindsight_memory.graph",
+    "role": "Entity matching, link weights and spreading activation as plain computation. Reads no store.",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "ranking",
+    "path": "hindsight_memory.ranking",
+    "role": "Channel scores, rank fusion and the token budget as plain computation. Reads no store.",
+    "traits": [
+     "pure"
+    ]
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "prompting",
+    "path": "hindsight_memory.prompting",
+    "role": "Every prompt of the method and the shapes of the answers. Calls no model.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "timeline",
+    "path": "hindsight_memory.timeline",
+    "role": "Turns time expressions into date ranges. Knows nothing about facts.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "graph",
+     "ranking"
+    ],
+    "name": "store",
+    "path": "hindsight_memory.store",
+    "role": "Keeps banks and searches them, in memory or in PostgreSQL. Calls no model.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "graph",
+     "ranking",
+     "prompting",
+     "timeline",
+     "store"
+    ],
+    "name": "tempr",
+    "path": "hindsight_memory.tempr",
+    "role": "The retain and recall pipelines and the observations. Knows no behavioral profile.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "prompting",
+     "store"
+    ],
+    "name": "cara",
+    "path": "hindsight_memory.cara",
+    "role": "Verbalizes the profile, answers, and forms and revises opinions and backgrounds. Does no retrieval of its own.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "timeline",
+     "store",
+     "tempr",
+     "cara",
+     "prompting"
+    ],
+    "name": "engine",
+    "path": "hindsight_memory.engine",
+    "role": "Joins retain, recall and reflect into one memory and runs the background work. Knows no provider.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "adapters",
+    "path": "hindsight_memory.adapters",
+    "role": "Real models behind the contracts. No method logic.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "prompting",
+     "tempr",
+     "engine"
+    ],
+    "name": "evaluation",
+    "path": "hindsight_memory.evaluation",
+    "role": "Reads the benchmarks, runs them through a memory, judges and scores. Not used by the memory itself.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "graph",
+     "ranking",
+     "prompting",
+     "timeline",
+     "store",
+     "tempr",
+     "cara",
+     "engine",
+     "evaluation"
+    ],
+    "name": "official",
+    "path": "hindsight_memory.official",
+    "role": "What the authors' published code does instead of the paper, one class or function for each step that differs. Only app chooses it.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core",
+     "timeline",
+     "store",
+     "tempr",
+     "engine",
+     "adapters",
+     "evaluation",
+     "official"
+    ],
+    "name": "app",
+    "path": "hindsight_memory.app",
+    "role": "Assembles a memory from real parts and offers the command line. No method logic.",
+    "traits": []
+   },
+   {
+    "may_use": [
+     "core"
+    ],
+    "name": "testing",
+    "path": "hindsight_memory.testing",
+    "role": "Stand-ins for the contracts that need no network. Not used by the product code.",
+    "traits": []
+   }
+  ]
+ },
+ "forbidden": [
+  "cohere",
+  "langchain",
+  "litellm",
+  "mistralai",
+  "ollama"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "case": "token_budget_locomo",
+ "input": {
+  "call": "app.command.benchmark_token_budget",
+  "args": {
+   "benchmark": "locomo"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "case": "token-budget-random-2",
+ "input": {
+  "call": "ranking.fusion.fit_token_budget",
+  "args": {
+   "words": [
+    19,
+    2,
+    15,
+    24,
+    18,
+    14,
+    3,
+    21,
+    29,
+    2,
+    12,
+    23
+   ],
+   "budget": 40
+  }
+ }
+}

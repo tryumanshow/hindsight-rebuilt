@@ -1,0 +1,16 @@
+{
+ "case": "background-merge",
+ "input": {
+  "call": "cara.backgrounds.merge_background",
+  "args": {
+   "background": "I was born in Texas.",
+   "snippet": "You were born in Colorado and you like hiking.",
+   "rewritten": "I was born in Colorado and I like hiking.",
+   "merged": "I was born in Colorado. I like hiking.",
+   "show": [
+    "background"
+   ],
+   "fidelity": "paper"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Does what the real command does with a named file: adds its content to the request, unless attachments are disabled."""
+
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+said = sys.stdin.read()
+if not os.environ.get("CLAUDE_CODE_DISABLE_ATTACHMENTS"):
+    said += "".join(Path(name).read_text(encoding="utf-8") for name in re.findall(r"@(\S+)", said))
+body = json.dumps({"messages": [{"role": "user", "content": said}]}).encode()
+try:
+    urllib.request.urlopen(urllib.request.Request(os.environ["ANTHROPIC_BASE_URL"] + "/v1/messages", body))
+except urllib.error.HTTPError as error:
+    print(json.dumps({"is_error": True, "result": f"API Error: {error.code}"}))
