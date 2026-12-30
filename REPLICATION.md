@@ -11,152 +11,152 @@ The ideas that the README describes, in the paper's words: “helps separate evi
 
 ## Deviations (tagged in code)
 
-- **Eq. 2 “Let M be the set of all entity mentions and E be …”** (this note exists only in Korean)
-- **Eq. 2 “The resolution function ρ : M → E maps each mention m …”** (this note exists only in Korean)
-- **§7.3 “7.3 E XPERIMENTAL S ETUP We evaluate H INDSIGHT using GPT-OSS-20b as …”** (this note exists only in Korean)
-- **§7.3 “For evaluation, we use GPT-OSS-120b as the judge LLM”** (this note exists only in Korean)
-- **§7.3 “For the Hindsight (OSS-20B) configuration, both the memory stack (TEMPR and CARA) …”** (this note exists only in Korean)
-- **§7.3 “For the Hindsight (OSS-120B) and”** (this note exists only in Korean)
-- **§7.3 “Hindsight (Gemini-3) configurations, the Hindsight memory system itself (fact extraction, memory graph …”** (this note exists only in Korean)
-- **§7.1.2 LoCoMo “The Hindsight (Gemini-3) rows in both benchmarks use Gemini-3 Pro only as …”** (this note exists only in Korean)
-- **§7.3 “while the underlying memory architecture and the LLM-as-a-judge remain based on GPT-OSS-120b.”** (this note exists only in Korean)
-- **Baseline results “Our Hindsight results on both benchmarks are evaluated with a GPT-OSS-120B LLM-as-a-judge …”** (this note exists only in Korean)
-- **Baseline results “In contrast, our primary configuration uses a smaller open-source 20B model (GPT-OSS-20B) …”** (this note exists only in Korean)
+- **Eq. 2 “Let M be the set of all entity mentions and E be …”** Conflict: a mention maps to the known entity with the highest weighted score, but the paper gives neither the weights α, β, γ nor the rule for creating a new entity. Decision: 0.5, 0.3 and 0.2; above 0.6 it is the same entity; equal names always merge; names with different numbers are not compared. Two names listed side by side in one fact are different entities. Our decision, which differs from the paper's text: the highest score wins among the candidates, not among all entities. Three kinds are left out first: names that are not alike, names with different numbers, and names listed side by side in one fact `[ours]`
+- **Eq. 2 “The resolution function ρ : M → E maps each mention m …”** Picks the known entity with the highest weighted sum of three similarities. Our decision, which differs from the paper's text: the highest score wins among the candidates, not among all entities. Three kinds are left out first: names that are not alike, names with different numbers, and names listed side by side in one fact `[ours]`
+- **§7.3 “7.3 E XPERIMENTAL S ETUP We evaluate H INDSIGHT using GPT-OSS-20b as …”** The model for fact extraction and reflect is GPT-OSS-20b. Conflict: this sentence names GPT-OSS-20b for both, but the OSS-120B and Gemini-3 configurations use 120b. Decision: the models for memory, answers and judging are chosen separately. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.3 “For evaluation, we use GPT-OSS-120b as the judge LLM”** The judge is GPT-OSS-120b. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.3 “For the Hindsight (OSS-20B) configuration, both the memory stack (TEMPR and CARA) …”** In the OSS-20B configuration, both the memory and the answers use GPT-OSS-20b. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.3 “For the Hindsight (OSS-120B) and”** In the OSS-120B configuration, the memory uses GPT-OSS-120b. A table splits this sentence in the paper, and the next entry has the rest. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.3 “Hindsight (Gemini-3) configurations, the Hindsight memory system itself (fact extraction, memory graph …”** In the OSS-120B and Gemini-3 configurations, extraction, graph construction and retrieval use GPT-OSS-120b. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.1.2 LoCoMo “The Hindsight (Gemini-3) rows in both benchmarks use Gemini-3 Pro only as …”** In the Gemini-3 configuration, Gemini-3 Pro only writes the final answer. The memory and the judge use GPT-OSS-120b. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **§7.3 “while the underlying memory architecture and the LLM-as-a-judge remain based on GPT-OSS-120b.”** In the Gemini-3 configuration too, the memory and the judge use GPT-OSS-120b. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **Baseline results “Our Hindsight results on both benchmarks are evaluated with a GPT-OSS-120B LLM-as-a-judge …”** Conflict: the paper says that GPT-OSS-120B judges every method, but also that the copied baseline scores were judged by GPT-4o. Decision: the copied scores and our scores have different judges. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
+- **Baseline results “In contrast, our primary configuration uses a smaller open-source 20B model (GPT-OSS-20B) …”** The primary configuration uses GPT-OSS-20B for both retain and reflect. Our decision: the default model is Claude, and each role can have its own. If no memory model is set, the default therefore differs from the official code `[ours]`
 
 ## Out of scope
 
-- **Baseline results “For LongMemEval (Table 3), baseline scores for Full-context GPT-4o, Zep (GPT-4o), and …”** (this note exists only in Korean)
-- **Baseline results “For LoCoMo (Table 4), baseline scores for Backboard, Memobase, Zep, Mem0, Mem0-Graph, …”** (this note exists only in Korean)
+- **Baseline results “For LongMemEval (Table 3), baseline scores for Full-context GPT-4o, Zep (GPT-4o), and …”** The baseline scores for LongMemEval are copied from Supermemory's report, with GPT-4o as the judge. Conflict: another sentence says that GPT-OSS-120B judged every method. Decision: the copied scores and our scores have different judges. The sentence only says where scores come from, so there is no behavior to implement or measure
+- **Baseline results “For LoCoMo (Table 4), baseline scores for Backboard, Memobase, Zep, Mem0, Mem0-Graph, …”** The baseline scores for LoCoMo are copied from Backboard's published results. The sentence only says where scores come from, so there is no behavior to implement or measure
 
 ## Official-code variants (selectable)
 
 Where the paper and the paper-era official code differ, the default follows the paper. The official code's behavior is kept as a live alternative, chosen by one repo-wide setting: `fidelity` = `official` (default `paper`). Both paths are tested.
 
-- **Reflect “Finally, Reflect(B, Q, Θ) → (r, O′ ) takes memory bank B, …”** (this note exists only in Korean)
-- **Chunking Strategy “We use coarse-grained chunking, extracting 2–5 comprehensive facts per conversation.”** (this note exists only in Korean)
-- **Extraction Pipeline “6) entity extraction to identify PERSON, ORGANIZATION, LOCATION, PRODUCT, CONCEPT, and 7 …”** (this note exists only in Korean)
-- **Recognition and Disambiguation “We then map mentions to canonical entities using a combination of string …”** (this note exists only in Korean)
-- **Recognition and Disambiguation “where simstr , simco , and simtemp are string similarity, co-occurrence similarity, …”** (this note exists only in Korean)
-- **Eq. 3 “Formally, for any two memory units fi and fj that both mention …”** (this note exists only in Korean)
-- **Eq. 4 “The weight decays as temporal distance increases:   ∆tij temp wij …”** (this note exists only in Korean)
-- **Eq. 5 “For any two memories fi and fj with embeddings vi , vj …”** (this note exists only in Korean)
-- **Entity Link Structure “For (fi , fj ) ∈ C, we create a causal link …”** (this note exists only in Korean)
-- **Background Processing “When new facts mentioning entity e are retained, a background task is …”** (this note exists only in Korean)
-- **Eq. 10 “X Rsem = arg max ssem (Q, f ) (10) S⊆V,\|S\|=k f …”** (this note exists only in Korean)
-- **Eq. 11 “The top-k keyword matches are: X Rbm25 = arg max BM25(tQ , …”** (this note exists only in Korean)
-- **Eq. 12 “At each step, activation propagates along edges: A(fj , t + 1) …”** (this note exists only in Korean)
-- **§4.2.2 Four-Way Parallel Retrieval “Causal and entity edges have µ(ℓ) > 1”** (this note exists only in Korean)
-- **Temporal Graph Retrieval “We first run a rule-based analyzer that uses two off-the-shelf date parsing …”** (this note exists only in Korean)
-- **Eq. 13 “We then match against the occurrence intervals of memories: Rtemp = {f …”** (this note exists only in Korean)
-- **Eq. 14 “Each memory is scored by temporal proximity to the query range: stemp …”** (this note exists only in Korean)
-- **Eq. 16 “The final ranking is: Rfinal = argsortf ∈RRRF CE(Q, f ) (16)”** (this note exists only in Korean)
-- **Eq. 22 “Formally, a bank profile is a tuple: P = (n, Θ, h) …”** (this note exists only in Korean)
-- **Eq. 24 “Formally, an opinion is a tuple: o = (t, c, τ, b, …”** (this note exists only in Korean)
-- **Intended Effects on Reasoning “2) construct a system message s that includes the bank’s name n, …”** (this note exists only in Korean)
-- **Intended Effects on Reasoning “When new facts arrive via TEMPR’s retain pathway, CARA updates any related …”** (this note exists only in Korean)
-- **Intended Effects on Reasoning “2) Assess the Evidence. For each candidate opinion o ∈ Ocand , …”** (this note exists only in Korean)
-- **§5.6 “As a preprocessing step, user-provided snippets are normalized into first person before …”** (this note exists only in Korean)
-- **§6.1 “The retain pipeline performs the following steps: 1) LLM-powered fact extraction with …”** (this note exists only in Korean)
-- **§6.1 “5) background merging to keep the bank profile coherent over time using …”** (this note exists only in Korean)
-- **Reflect “The reflect operation generates preference-conditioned responses. Formally, given a memory bank B, …”** (this note exists only in Korean)
-- **§6.1 “The reflect pipeline performs the following steps: 1) use TEMPR to retrieve …”** (this note exists only in Korean)
-- **Appendix A System Prompts “Extract facts from text into structured format with FOUR required dimensions - …”** (this note exists only in Korean)
-- **Appendix A System Prompts “Extract any NEW opinions or perspectives from the answer below and rewrite …”** (this note exists only in Korean)
-- **Appendix A System Prompts “You are an objective observer synthesizing facts about an entity. Generate clear, …”** (this note exists only in Korean)
-- **Appendix A.4 LongMemEval Judge Prompts “I will give you a question, a correct answer, and a response …”** (this note exists only in Korean)
+- **Reflect “Finally, Reflect(B, Q, Θ) → (r, O′ ) takes memory bank B, …”** When new opinions are stored and returned: official branch `src/hindsight_memory/official/memory.py:42-64`; tests `tests/test_official_unit.py::test_official_reflect_stores_opinions_but_returns_none`
+- **Chunking Strategy “We use coarse-grained chunking, extracting 2–5 comprehensive facts per conversation.”** The unit of extraction: official branch `src/hindsight_memory/official/tempr/extraction.py:26-46`; tests `tests/test_official_unit.py::test_official_extraction_goes_piece_by_piece`
+- **Extraction Pipeline “6) entity extraction to identify PERSON, ORGANIZATION, LOCATION, PRODUCT, CONCEPT, and 7 …”** Entity types: official branch `src/hindsight_memory/official/tempr/extraction.py:56-64`; tests `tests/test_official_unit.py::test_official_entities_have_no_type`
+- **Recognition and Disambiguation “We then map mentions to canonical entities using a combination of string …”** How the similarity of names is measured: official branch `src/hindsight_memory/official/graph.py:191-217`; tests `tests/test_official_unit.py::test_official_compares_names_with_difflib`
+- **Recognition and Disambiguation “where simstr , simco , and simtemp are string similarity, co-occurrence similarity, …”** Which entities are compared (differs from the paper's text): official branch `src/hindsight_memory/official/graph.py:191-217`; tests `tests/test_graph_unit.py::test_official_only_considers_names_that_contain_one_another`
+- **Eq. 3 “Formally, for any two memory units fi and fj that both mention …”** Number of entity links: official branch `src/hindsight_memory/official/graph.py:48-70`; tests `tests/test_graph_unit.py::test_official_links_the_fifty_nearest_on_each_side`, `tests/test_official_unit.py::test_official_links_to_fifty_facts_an_entity`, `tests/test_official_unit.py::test_official_entity_links_go_both_ways`
+- **Eq. 4 “The weight decays as temporal distance increases:   ∆tij temp wij …”** Shape of the temporal weight: official branch `src/hindsight_memory/official/graph.py:73-88`; tests `tests/test_official_unit.py::test_official_weight_falls_in_a_straight_line`, `tests/test_official_unit.py::test_official_compares_when_facts_began`
+- **Eq. 5 “For any two memories fi and fj with embeddings vi , vj …”** Number of semantic links: official branch `src/hindsight_memory/official/graph.py:116-134`; tests `tests/test_graph_unit.py::test_official_keeps_the_five_most_similar`, `tests/test_official_unit.py::test_official_links_facts_of_one_conversation_apart_from_older_ones`
+- **Entity Link Structure “For (fi , fj ) ∈ C, we create a causal link …”** Weight of causal links: official branch `src/hindsight_memory/official/tempr/retention.py:66-69`; tests `tests/test_official_unit.py::test_official_causal_links_weigh_what_the_model_said`
+- **Background Processing “When new facts mentioning entity e are retained, a background task is …”** When observations are written again: official branch `src/hindsight_memory/official/tempr/observations.py:27-50`; tests `tests/test_observations_unit.py::test_official_summaries_outlive_an_empty_answer`, `tests/test_official_unit.py::test_official_observes_only_entities_with_five_facts`
+- **Eq. 10 “X Rsem = arg max ssem (Q, f ) (10) S⊆V,\|S\|=k f …”** Number of semantic results: official branch `src/hindsight_memory/official/ranking.py:37-51`; tests `tests/test_official_unit.py::test_official_drops_facts_below_a_similarity`
+- **Eq. 11 “The top-k keyword matches are: X Rbm25 = arg max BM25(tQ , …”** Keyword score: official branch `src/hindsight_memory/official/ranking.py:68-84`; tests `tests/test_official_unit.py::test_official_counts_words_like_ts_rank_cd`, `tests/test_official_unit.py::test_official_keywords_also_search_the_context`
+- **Eq. 12 “At each step, activation propagates along edges: A(fj , t + 1) …”** Activation of a fact reached by several paths: official branch `src/hindsight_memory/official/graph.py:151-188`; tests `tests/test_graph_unit.py::test_official_takes_the_first_path_in_the_queue`
+- **§4.2.2 Four-Way Parallel Retrieval “Causal and entity edges have µ(ℓ) > 1”** Multiplier of entity links: official branch `src/hindsight_memory/official/graph.py:137-148`; tests `tests/test_official_unit.py::test_official_does_not_favour_entity_links`
+- **Temporal Graph Retrieval “We first run a rule-based analyzer that uses two off-the-shelf date parsing …”** Order of the date parsers: official branch `src/hindsight_memory/official/date_ranges.py:35-43`; tests `tests/test_timeline_unit.py::test_official_takes_the_first_word_that_looks_like_a_date`
+- **Eq. 13 “We then match against the occurrence intervals of memories: Rtemp = {f …”** Temporal candidates: official branch `src/hindsight_memory/official/ranking.py:102-115`; tests `tests/test_ranking_unit.py::test_official_also_matches_the_mention`
+- **Eq. 14 “Each memory is scored by temporal proximity to the query range: stemp …”** Lower end of the temporal score: official branch `src/hindsight_memory/official/ranking.py:87-99`; tests `tests/test_official_unit.py::test_official_scores_never_go_below_zero`
+- **Eq. 16 “The final ranking is: Rfinal = argsortf ∈RRRF CE(Q, f ) (16)”** Final ranking: official branch `src/hindsight_memory/official/ranking.py:137-165`; tests `tests/test_official_unit.py::test_official_mixes_the_channels_into_the_last_order`
+- **Eq. 22 “Formally, a bank profile is a tuple: P = (n, Θ, h) …”** Whether the profile has β: official branch `src/hindsight_memory/official/cara/reflection.py:100-108`; tests `tests/test_official_unit.py::test_official_profile_has_no_bias_strength`
+- **Eq. 24 “Formally, an opinion is a tuple: o = (t, c, τ, b, …”** Whether code rewrites an opinion that the model did not write in the first person: official branch `src/hindsight_memory/official/cara/opinions.py:32-50`; tests `tests/test_official_unit.py::test_official_opinions_are_put_into_the_first_person`
+- **Intended Effects on Reasoning “2) construct a system message s that includes the bank’s name n, …”** What the system message contains: official branch `src/hindsight_memory/official/cara/reflection.py:111-139`; tests `tests/test_official_unit.py::test_official_system_message_has_only_the_traits`
+- **Intended Effects on Reasoning “When new facts arrive via TEMPR’s retain pathway, CARA updates any related …”** How candidate opinions are chosen: official branch `src/hindsight_memory/official/cara/opinions.py:67-79`; tests `tests/test_official_unit.py::test_official_looks_for_opinions_by_entity_only`
+- **Intended Effects on Reasoning “2) Assess the Evidence. For each candidate opinion o ∈ Ocand , …”** How the confidence is updated: official branch `src/hindsight_memory/official/cara/opinions.py:100-106`; tests `tests/test_official_unit.py::test_official_model_writes_the_confidence_itself`
+- **§5.6 “As a preprocessing step, user-provided snippets are normalized into first person before …”** Rewriting in the first person: official branch `src/hindsight_memory/official/cara/backgrounds.py:19-43`; tests `tests/test_official_unit.py::test_official_merges_in_one_request`, `tests/test_profile_text_unit.py::test_official_keeps_the_snippet_when_the_model_gives_nothing`, `tests/test_profile_text_unit.py::test_official_joins_both_when_the_model_fails`
+- **§6.1 “The retain pipeline performs the following steps: 1) LLM-powered fact extraction with …”** How the times of facts and near-duplicate facts are handled: official branch `src/hindsight_memory/official/tempr/extraction.py:56-64`, `src/hindsight_memory/official/tempr/retention.py:81-94`; tests `tests/test_official_unit.py::test_official_facts_are_ten_seconds_apart`, `tests/test_official_unit.py::test_official_skips_a_copy_from_the_same_day`, `tests/test_official_unit.py::test_official_goes_by_when_a_fact_began`
+- **§6.1 “5) background merging to keep the bank profile coherent over time using …”** Whether merging the background is part of retain: official branch `src/hindsight_memory/official/memory.py:80-83`; tests `tests/test_official_unit.py::test_official_merges_a_background_only_when_asked_to`
+- **Reflect “The reflect operation generates preference-conditioned responses. Formally, given a memory bank B, …”** When new opinions are stored and returned: official branch `src/hindsight_memory/official/memory.py:42-64`; tests `tests/test_official_unit.py::test_official_reflect_tells_when_it_lost_the_opinions`
+- **§6.1 “The reflect pipeline performs the following steps: 1) use TEMPR to retrieve …”** Which networks are searched: official branch `src/hindsight_memory/official/memory.py:42-64`; tests `tests/test_official_unit.py::test_official_reflect_leaves_observations_out`
+- **Appendix A System Prompts “Extract facts from text into structured format with FOUR required dimensions - …”** Length of the extraction prompt: official branch `src/hindsight_memory/official/prompting/prompts.py:53-71`; tests `tests/test_official_unit.py::test_official_prompt_keeps_the_blank_lines`, `tests/test_prompting_unit.py::test_official_extraction_has_the_long_version`
+- **Appendix A System Prompts “Extract any NEW opinions or perspectives from the answer below and rewrite …”** Opinion extraction prompt: official branch `src/hindsight_memory/official/prompting/prompts.py:74-86`; tests `tests/test_official_unit.py::test_official_opinion_prompt_is_the_longer_one`
+- **Appendix A System Prompts “You are an objective observer synthesizing facts about an entity. Generate clear, …”** System message for observations: official branch `src/hindsight_memory/official/prompting/prompts.py:89-101`; tests `tests/test_official_unit.py::test_official_observation_prompt_mentions_personality`
+- **Appendix A.4 LongMemEval Judge Prompts “I will give you a question, a correct answer, and a response …”** Form of the judge's answer: official branch `src/hindsight_memory/official/judging.py:91-104`; tests `tests/test_official_unit.py::test_official_judge_answers_with_a_schema`
 
 ## Where the paper is inconsistent
 
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
+- Abstract vs §1 vs Table 4: the abstract calls 75.78% on LoCoMo the best earlier public system, while §1 reads as if it were the full-context baseline → chose: Table 4 and the abstract: 75.78% is the best score of an earlier public system. It has no effect on the product and is only used to compare results
+- §7.3 vs the configuration paragraph of §7.3: one sentence says that GPT-OSS-20b alone does fact extraction and reflect, another describes separate OSS-120B and Gemini-3 configurations → chose: the more specific paragraph: the models for memory, answers and judging can be chosen separately, so all three configurations can be expressed
+- §7.3, the baselines against the sentence on grading: the baseline scores were judged by GPT-4o, but the paper also says that GPT-OSS-120B judged every method → chose: the specific description of the baselines: the copied scores were judged by GPT-4o, Hindsight's by GPT-OSS-120B. We do not present the difference between two judges as a result
+- A.1, first line vs heading: the first line of the extraction prompt says FOUR dimensions, the heading says FIVE → chose: the prompt is used word for word. The schema follows A.5.1 and requires all five dimensions (what, when, where, who, why)
+- A.1 vs A.5.1: A.1 asks for fact_kind, which the A.5.1 schema lacks; causal relations are only in A.5.1 and not in the prompt → chose: accept the fields of both: fact_kind is event or conversation (the values in `[official]` hindsight-api/hindsight_api/engine/retain/fact_extraction.py:149), and causal_relations is an optional field as in A.5.1
+- §4.1.2 vs A.1: one sentence extracts 2-5 comprehensive facts per conversation, while the prompt asks for every preference separately → chose: a conversation is extracted in one request, with 2-5 as the target in the instructions. If the model returns more, all are kept. The text of A.1 is unchanged
+- §5.4 vs A.2: one sentence lets a single reflect step give both the answer and the opinions, while the opinion prompt takes a finished answer as input → chose: the more specific A.2: the answer comes first, then the question and the answer go into the A.2 prompt to extract opinions. Seen from outside, one Reflect returns both
+- §4.1, wij = 1.0 before Eq. 6, vs A.5.1: the text fixes the weight of causal links at 1.0, the schema has a strength from 0 to 1 → superseded by the later decision on §4.1.4 (below)
+- §4.2.3 vs §6.1: the k in the RRF formula of §6.1 has the same letter as the token budget k, and no value → chose: 60, from §4.2.3. The code names them apart: rrf_k and token_budget
+- §4.1.3 Eq. 2: the weights α, β, γ and the rule for creating a new entity → superseded by the later decision on §4.1.3 Eq. 2 (below)
+- §4.1.4 Eq. 4: what counts as close in time, and the decay σt → chose: close means within 24 hours (`[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:29). σt is 24 hours `[ours]`: the same window serves as the scale
+- §4.1.4 Eq. 5: the value of the semantic link threshold θs, and whether it is inclusive → chose: 0.7 from `[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:443. The boundary is inclusive (≥), as in Eq. 5
+- §4.2.2 Eq. 12: number of starting points, decay δ, causal multipliers, and when to stop → chose: `[official]` hindsight-api/hindsight_api/engine/search/graph_retrieval.py:79: 5 starting points with a similarity of at least 0.5, and δ = 0.8. The causal multipliers are 2.0 for causes and caused_by, 1.5 for enables and prevents (`[official]` hindsight-api/hindsight_api/engine/search/graph_retrieval.py:222). Activation of 0.1 or less does not spread, and a visited fact is not visited again, so the search ends
+- §4.2.2 Eq. 12: the multiplier µ of entity links (the paper only says greater than 1), and what makes a semantic link weak or a temporal link long → chose: 1.5 for entity links `[ours]`, the same as the smaller causal multiplier. Semantic and temporal links are all 1.0, which keeps them ≤ 1 without a rule for weak or long
+- §4.2.1: unit and values of the optional cost and latency budget → chose: `[official]` hindsight-api/hindsight_api/engine/memory_engine.py:1030: the number of facts to explore, with low 100, mid 300 and high 1000. The default is mid. History: high went from 600 to 1000 on 2025-12-08
+- §4.2.2 Temporal: the names of the two date parsing libraries → chose: one is dateparser (`[official]` hindsight-api/hindsight_api/engine/query_analyzer.py:97). The other is python-dateutil `[ours]`, which reads explicit dates that dateparser missed. Rules first turn expressions for periods (last weekend, June 2024) into ranges
+- §4.2.4: how many top candidates are reranked, and the date format → chose: the format [Date: June 05, 2022 (2022-06-05)] from `[official]` hindsight-api/hindsight_api/engine/search/reranking.py:70. All fused candidates are reranked (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:1293), and a setting can lower the number
+- §5.2.1: where the medium influence of β begins and ends → chose: the prompt contains the value of β itself, and its description in words changes from low to medium at 0.33 and from medium to high at 0.67 `[ours]`
+- §5.5 Eq. 25: the similarity threshold θ for candidate opinions → chose: 0.7 `[ours]`, the same as the semantic link threshold θs, so that one rule decides when two texts are related in meaning
+- §5.5 Eq. 26: the value of the confidence step α → chose: 0.15. The paper's example determines it: from Eq. 28 to Eq. 29, one reinforcement moves 0.70 to 0.85 (α = 0.15); from Eq. 29 to Eq. 30, one contradiction moves 0.85 to 0.55 (2α = 0.30). Both give the same value. It is marked `[ours]` because the official code has no such value, but it is not a guess
+- §7.3: the token budget of the benchmarks is left as <add> → chose: 8192 for LongMemEval (`[official]` hindsight-dev/benchmarks/longmemeval/longmemeval_benchmark.py:877) and 4096 for LoCoMo (`[official]` hindsight-dev/benchmarks/locomo/locomo_benchmark.py:401). History: the search budget went from 4096 to 8192 for LongMemEval on 2025-11-10, and from 512 to 4096 for LoCoMo on 2025-10-31
+- §4.2.2 Eq. 14: a query range of length 0 divides by 0 → chose: a score of 1.0 for length 0, as in `[official]` hindsight-api/hindsight_api/engine/search/retrieval.py:250
+- §3.2, §6.1 Reflect: whether new opinions are returned → superseded by the later decision on §3.2, §6.1 Reflect (below)
+- §4.1.2: the unit of extraction → chose: the paper: a whole conversation at once, with 2-5 facts as the target. `fidelity` = `official` keeps the official behavior: each piece of 3000 characters is extracted separately, without a target number (`[official]` hindsight-api/hindsight_api/engine/retain/fact_extraction.py:913)
+- §4.1.2: entity types → chose: the paper: one of PERSON, ORGANIZATION, LOCATION, PRODUCT, CONCEPT and OTHER, with OTHER when unknown. `fidelity` = `official` keeps the official behavior: only text, no type (`[official]` hindsight-api/hindsight_api/engine/retain/fact_extraction.py:37)
+- §4.1.3 Eq. 2: which entities are compared → superseded by the later decision on §4.1.3 Eq. 2 (below)
+- §4.1.4 Eq. 3: number of entity links → chose: the paper: all facts that mention the same entity are linked. The links may be represented through the entity instead of being stored pair by pair, but the result must be the same. `fidelity` = `official` keeps the official behavior: only the latest 50 per entity (`[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:286)
+- §4.1.4 Eq. 4: shape of the temporal weight → chose: the paper: exp(-Δt/σt). `fidelity` = `official` keeps the official behavior: a straight line, max(0.3, 1-h/24), and only the 10 nearest per fact (`[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:73)
+- §4.1.4 Eq. 5: number of semantic links → chose: the paper: every pair above the threshold. `fidelity` = `official` keeps the official behavior: the top 5 above the threshold (`[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:534)
+- §4.1.5: when observations are written again → chose: the paper: a background task for every new fact that mentions the entity, which does not hold up storing. `fidelity` = `official` keeps the official behavior: inside the storing transaction, only for the top 5 entities with at least 5 facts, from the latest 50 facts (`[official]` hindsight-api/hindsight_api/engine/retain/orchestrator.py:311)
+- §4.2.2 Eq. 10: number of semantic results → chose: the paper: the k most similar. `fidelity` = `official` keeps the official behavior: results below a similarity of 0.3 are dropped, so there can be fewer than k (`[official]` hindsight-api/hindsight_api/engine/search/retrieval.py:92)
+- §4.2.2 Eq. 11: keyword score → chose: the paper: BM25. `fidelity` = `official` keeps the official behavior: ts_rank_cd of Postgres, which is not BM25 because it uses neither document frequency nor length correction (`[official]` hindsight-api/hindsight_api/engine/search/retrieval.py:141)
+- §4.2.2 Eq. 12: activation of a fact reached by several paths → chose: the paper: the maximum over the incoming paths. `fidelity` = `official` keeps the official behavior: the value of the path that leaves the queue first (`[official]` hindsight-api/hindsight_api/engine/search/graph_retrieval.py:229)
+- §4.2.2: multiplier of entity links → chose: the paper: greater than 1 (1.5). `fidelity` = `official` keeps the official behavior: 1.0 (`[official]` hindsight-api/hindsight_api/engine/search/graph_retrieval.py:226)
+- §4.2.2 Temporal: order of the date parsers → chose: the paper: if both libraries fail, google/flan-t5-small takes over. That model is a replaceable part. `fidelity` = `official` keeps the official behavior: only dateparser; a T5 analyzer exists but the default path never calls it (`[official]` hindsight-api/hindsight_api/engine/search/temporal_extraction.py:30)
+- §4.2.2 Eq. 13: temporal candidates → chose: the paper: every memory whose occurrence interval overlaps the query range. `fidelity` = `official` keeps the official behavior: memories mentioned within the range also count, the list is cut to 10 with a similarity of at least 0.1 (0.4 before 2025-12-03), and links then widen it (`[official]` hindsight-api/hindsight_api/engine/search/retrieval.py:202)
+- §4.2.2 Eq. 14: lower end of the temporal score → chose: the paper: the equation as it is. It can be negative when the midpoint is outside the range, and it is only used for ranking. `fidelity` = `official` keeps the official behavior: cut off at 0 (`[official]` hindsight-api/hindsight_api/engine/search/retrieval.py:250)
+- §4.2.4 Eq. 16: final ranking → chose: the paper: sorted by the cross-encoder score alone. `fidelity` = `official` keeps the official behavior: 0.6 cross-encoder + 0.2 RRF + 0.1 temporal + 0.1 recency (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:1335)
+- §5.1, §5.3 Eq. 22: whether the profile has β → chose: the paper: Θ has four values, skepticism, literalism, empathy and the bias strength β, which are stored and loaded. `fidelity` = `official` keeps the official behavior: only the three traits, no β (`[official]` hindsight-api/hindsight_api/engine/retain/bank_utils.py:22)
+- §5.4: what the system message contains → chose: the paper: the name n, the background h and Θ in words all go into the system message. `fidelity` = `official` keeps the official behavior: only the instructions about the traits are in the system message; name and background are in the user message (`[official]` hindsight-api/hindsight_api/engine/search/think_utils.py:181)
+- §5.5 Eq. 25: how candidate opinions are chosen → chose: the paper: an opinion is a candidate if its entities overlap or its similarity is above θ. `fidelity` = `official` keeps the official behavior: only if an entity name is the same (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2486)
+- §5.5 Eq. 26: how the confidence is updated → chose: the paper: the model only picks reinforce, weaken, contradict or neutral, and Eq. 26 computes the new value. `fidelity` = `official` keeps the official behavior: the model writes the new confidence and text itself (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2369)
+- §5.6: rewriting in the first person → chose: the paper: a separate step rewrites the snippet in the first person before the merge. `fidelity` = `official` keeps the official behavior: no separate step, only one instruction in the merge prompt (`[official]` hindsight-api/hindsight_api/engine/retain/bank_utils.py:258)
+- §6.1 Retain: whether merging the background is part of retain → chose: the paper: a snippet about the bank itself that comes with retain is merged right there. `fidelity` = `official` keeps the official behavior: only through a separate API call (`[official]` hindsight-api/hindsight_api/engine/retain/bank_utils.py:118)
+- §6.1 Reflect: which networks are searched → chose: the paper: all four, world, experience, opinion and observation. `fidelity` = `official` keeps the official behavior: three, without observation (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2688)
+- A.1: length of the extraction prompt → chose: the paper: the text printed in the appendix. `fidelity` = `official` keeps the official behavior: a version about 6 times as long, on the same frame, with more sections on event classes, dates, preferences, entities and examples (`[official]` hindsight-api/hindsight_api/engine/retain/fact_extraction.py:338)
+- A.2: opinion extraction prompt → chose: the paper: the text printed in the appendix. `fidelity` = `official` keeps the official behavior: it adds wrong examples in the third person and an instruction about empty lists at the end (`[official]` hindsight-api/hindsight_api/engine/search/think_utils.py:231)
+- A.3: system message for observations → chose: the paper: "without opinions or behavioral profile influence". `fidelity` = `official` keeps the official behavior: the same sentence says "personality influence" (`[official]` hindsight-api/hindsight_api/engine/search/observation_utils.py:92)
+- A.4: form of the judge's answer → chose: the paper: yes or no in \boxed{} at the end. `fidelity` = `official` keeps the official behavior: JSON with correct and reasoning, and slightly different wording. It has no prompt for unanswerable questions (`[official]` hindsight-dev/benchmarks/common/benchmark_runner.py:257)
+- §5.5, §6.1 step 4: the official code does not update the confidence of opinions when new facts arrive → chose: this is a bug. `[official]` hindsight-api/hindsight_api/engine/retain/orchestrator.py:384 passes entities as plain names, but `[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2466 only reads a text attribute or a dict, so the set of names is empty and it stops at once. We ran those lines on their own to confirm it: plain names gave an empty set, a dict gave Alice. We update as the paper says, and a test checks that retain alone changes the confidence
+- §4.1.3: how the similarity of names is measured → chose: the paper: Levenshtein, which it gives as an example, ignoring case and divided by the longer length. `fidelity` = `official` keeps the official behavior: the ratio of difflib's SequenceMatcher (`[official]` hindsight-api/hindsight_api/engine/entity_resolver.py:155)
+- §5.4, §6.2: the official code does not store the confidence of new opinions → chose: this is a bug. reflect passes a confidence for each opinion, but `[official]` hindsight-api/hindsight_api/engine/retain/fact_storage.py:65 always stores 1.0 for opinions. The text of an opinion also goes through fact extraction again. We store the model's confidence and text as they are, as the paper says, and a test checks that the stored confidence is the one the model gave
+- §4.1.4: weight of causal links → superseded by the later decision on §4.1.4 (below)
+- §4.1.2, §6.1: how the times of facts and near-duplicate facts are handled → superseded by the later decision on §4.1.2, §6.1 (below)
+- §4.1.4: weight of causal links → chose: the paper (default): the weight is always 1.0, and the model's strength is accepted but not used. The official code uses strength as the weight (`[official]` hindsight-api/hindsight_api/engine/retain/link_utils.py:736). We do that only when `fidelity` is `official`
+- §4.1.2, §6.1: how the times of facts and near-duplicate facts are handled → chose: the paper (default): times stay as extracted and every extracted fact is stored. The official code adds 10 seconds per fact to keep the order (`[official]` hindsight-api/hindsight_api/engine/retain/fact_extraction.py:947) and drops a fact whose similarity to another within 24 hours is above 0.95 (`[official]` hindsight-api/hindsight_api/engine/retain/deduplication.py:77). We do that only when `fidelity` is `official`
+- §4.1.3 Eq. 2: the weights α, β, γ and the rule for creating a new entity → superseded by the later decision on §4.1.3 Eq. 2 (below)
+- §4.1.3 Eq. 2: the weights α, β, γ and the rule for creating a new entity → chose: the values of `[official]` hindsight-api/hindsight_api/engine/entity_resolver.py:160: name 0.5, co-occurrence 0.3, time 0.2, with a time score that falls in a straight line over 7 days. A sum of 0.6 or less makes a new entity. Names that differ only in case are always the same entity, and names with different numbers are not compared (customer 41 is not customer 42). At the default of 0.6, two names that differ by one letter can merge if they recently appeared together. The judge of the spec kept the approved 0.6, so the default stays. With `entity_match_threshold` raised to 0.7, they only merge if they also share co-occurring entities
+- Eq. 24, Appendix A.5.2: where the entities E of an opinion come from → chose: the definition of an opinion has a set E of mentioned entities, but the reply format for opinions (A.5.2) has no place for it. We add one optional field, entities. If the model fills it, names that are new to the bank also become entities and are linked; if it is empty, the format is exactly the paper's. Names that the bank already knows are found as words in the text and added
+- §7.2, Appendix A.4: the temperature and the model names → superseded by the later decision on §7.2, Appendix A.4 (below)
+- §7.1, §7.2: the models of the experiments → chose: `[ours]` the paper uses GPT-OSS-20B, GPT-OSS-120B and Gemini-3. We decided on Claude as the default for every role. The models for memory, answers and judging can be chosen separately, and any other model that follows the LanguageModel protocol can be used. Our numbers are therefore not a comparison with the paper's tables on the same models, and the README says so
+- §4.1.4, §4.1.5: when the links of the official mode are determined → superseded by the later decision on §4.1.4, §4.1.5 (below)
+- §4.1.2: how the official mode cuts long texts → chose: the official code cuts conversations in JSON turn by turn. We receive conversations as text, so we cut at the ends of paragraphs, lines and sentences. The paper mode does not cut
+- §4.1.6: the threshold for observations in the official mode → chose: the official code counts opinions too and summarizes entities with more than 5. We only count the facts that go into the summary (W and B). Opinions are not part of the summary, so not counting them fits its meaning better
+- §4.2.2: keyword search in the official mode → superseded by the later decision on §4.2.2 (below)
+- §4.2.4: candidates from a period in the official mode → chose: the official code starts from 10 facts within the period and follows links. Our official mode takes every fact within the period as a candidate, up to the search limit, and cuts by score
+- §5.4: updating opinions in the official mode → chose: the official code passes entities as strings, so the update never actually runs; if it ran, it would ask once per shared entity. Our official mode updates as intended, but asks only once per opinion. The comparison cases also pass entities as dictionaries, to compare with the intended behavior
+- Appendix A.1, A.5.1: the word assistant as a fact_type → chose: the prompt in A.1 speaks of assistant facts, but the format in A.5.1 only lists world, experience and opinion. The model is shown only the three values of A.5.1; if it follows the prompt and answers assistant, we read it as experience
+- §4.2.4, §7: whether the model is told the day of the question → chose: `[ours]` the paper's reflect prompt has no such day. If the caller gives asked_at, the date is sent along; if not, the paper's text is sent as it is. The benchmarks always give it
+- §4.1.6 Eq. 6: how many facts an observation reads → superseded by the later decision on §4.1.6 Eq. 6 (below)
+- §7.3, hindsight_api/engine/llm_wrapper.py:440-485@fcea8af: the default model when none is chosen → chose: `[ours]` the official code uses openai/gpt-oss-120b if no memory model is set. We use Claude. How the roles are divided once models are set, and the rule that the answer and judge models follow the memory model when not set, are the same as in the official code
+- §5.4, Appendix A.2, A.3: who "I" is in questions and memories → chose: `[ours]` the paper's text only makes the answerer speak in the first person; it does not say that "I" in a question is the person asking. The model therefore answered about the user's life as its own and stored that as its own opinions. The paper's text stays, and the system messages that ask for answers and opinions also say who is who. The one for observations adds not to write what the facts do not say. The official mode adds nothing
+- §4.1.4, §4.1.5: when the links of the official mode are determined → superseded by the later decision on §4.1.4, §4.1.5 (below)
+- §4.2.2: keyword search in the official mode → chose: the official code searches the text and the context of a fact together, with PostgreSQL's tsvector and ts_rank_cd. Our official mode also searches both. It gives every shared word the same score, so that it does not depend on the store, and does not follow the stemming and stop words. The paper mode is BM25 over the text alone
+- §4.1.3 Eq. 2: two names listed side by side in one fact → chose: `[ours]` they are different entities and are not merged, however high the score. In a trial with a real model, brands and organizations that only had similar names could merge, and listing both shows that the model told them apart. Without that evidence, Eq. 2 and the threshold of 0.6 decide: if one name contains the other, such as 'A' and 'A Hybrid', they can merge even when they are different things. The official mode is unchanged
+- §3.2, §6.1 Reflect: when new opinions are stored and returned → chose: the paper: Reflect returns the answer together with the updated opinions. The official code answers first, stores the opinions in the background and does not return them (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2763). Our official mode also does not return them, but waits until they are stored. Stored in the background, opinions would be lost silently if the program ended first; by waiting, has_lost_opinions can report what could not be kept. The stored opinions and the answer are the same, only later
+- §4.1.3 Eq. 2: whether entities with unlike names are candidates → superseded by the later decision on §4.1.3 Eq. 2 (below)
+- §4.1.4, §4.1.5: when the links of the official mode are determined → superseded by the later decision on §4.1.4, §4.1.5 (below)
+- §5.6, §6.1 Retain: whether merging the background also changes the disposition → chose: `[ours]` it only changes the background. By default (update_disposition=True) the official merge lets the model guess the three traits from the background and overwrites them. In the paper, the disposition is a setting chosen by whoever creates the bank, and the merge function returns only the background. So that one new line of background does not silently change a chosen disposition, neither mode does this. It equals update_disposition=False in the official code. set_profile changes the disposition
+- §4.1.4, §4.1.5: when the links of the official mode are determined → chose: the official code writes links when it stores facts, and we determine them when reading. The order of storing is not kept separately; the official mode takes the order in which things were said. Entity links connect a fact to the 50 before and the 50 after it in that order, in both directions. They do not treat facts stored together separately. The official code links a new fact to 50 stored earlier and also to 50 of the same batch, so our links are fewer or different, by up to the size of the batch, only when one name appears in more than 50 facts. Restoring that would need a query that counts batch boundaries, so we left it out. Semantic links are the top 5 among facts said earlier and the top 5 among those stored together (link_utils.py:286-313, 472-481, 521-568). If conversations are added in the order they took place, this matches the official code; if an old conversation is added later, the links differ. Keeping the order of storing would add a value used only by the official mode to both stores and to the bank file, and the paper's benchmarks add conversations in order. The 10 temporal links can include facts that came later, so the selection can differ. The equations of the paper mode depend only on the stored facts, so there is no difference there
+- §4.1.6 Eq. 6: how many facts an observation reads → superseded by the later decision on §4.1.6 Eq. 6 (below)
+- §4.1.6 Eq. 6: how many facts an observation reads → superseded by the later decision on §4.1.6 Eq. 6 (below)
+- §7.2, Appendix A.4, LoCoMo: the prompt that judges LoCoMo answers → chose: the paper only prints the judge prompts of LongMemEval. LoCoMo is judged with the LoCoMo text of the authors' code that produced Table 4 (`[official]` hindsight-dev/benchmarks/common/benchmark_runner.py:283). The verdict comes in \boxed{} as in Appendix A.4 `[ours]`, so that every verdict is read the same way. The first measurement (2026-12-26) used the LongMemEval prompt and gave 81.5% for the memory and 86.4% for the whole conversation. We changed the prompt after seeing that result, so the first values are reported as well
+- §4.1.6 Eq. 6: how many facts an observation reads → chose: as in the paper, observations are always written again from all facts that mention the entity (Eq. 6). Only when one request exceeds 100000 tokens `[ours]` are the facts read in parts, with the observations of one part passed on to the next. To save cost on entities with many facts, a setting reads only new facts: above 100 facts `[ours]` and with observations present, it reads those observations and the facts not read yet. It is not the default. The official mode reads only the latest 50, like the official code
+- §7.2, Appendix A.4: the temperature and the model names → chose: `[ours]` the paper uses GPT-OSS and Gemini, and sets the judge's temperature to 0.0. We support only GPT and Claude, in four ways: the Anthropic API, the OpenAI API, claude -p and codex exec. The judge prompt carries 0.0. It is sent to models that accept it; for others it is left out, with one notice per model. Verdicts can then vary between runs, and the models differ from the paper's, so a comparison with the paper's scores has to say so
+- Table 4, §7.1.2: the names of the LoCoMo question types → chose: `[ours]` the numbers in the data are named after what the questions ask: 1 is multi-hop, 2 temporal, 3 open-domain, 4 single-hop, and 5 is left out because it holds trick questions. Table 4 names the same numbers differently: Single-Hop is 1, Multi-Hop 3, Open Domain 4 and Temporal 2. Scores per type are matched with Table 4 by number, not by name. The overall score is not affected
+- the four steps of §5.4.2 and the opinion prompt of Appendix A.2: whether code rewrites an opinion that the model did not write in the first person → chose: the paper: the structured answer is read and stored as it is (§5.4.2, step 4: 'parse the structured output and store any new or updated opinions in the opinion network'). The instruction to write in the first person is in the prompt of Appendix A.2, and there is no rewriting between reading and storing. `fidelity` = `official` keeps the official behavior: it turns openings such as 'The speaker believes ...' into 'I believe ...'; text that does not start with one of six fixed openings gets 'I believe that ' in front and a lower-case first letter (`[official]` hindsight-api/hindsight_api/engine/search/think_utils.py@fcea8af)
+- §4.1.6 Eq. 6, §5.5, §6.1 step 4: how much the model does for one conversation from start to end → chose: as the paper says. With the same stand-in model over 19 conversations and 247 facts, the stored facts and the answers are the same, but we call the model 424 times and the official code 119 times. There are two reasons. (1) Opinions: because of a bug, the official code never updates an opinion (see the entry on §5.5, §6.1 step 4 above). We judge the related opinions again for every new fact: 214 calls, 450,000 characters. (2) Summaries: the official code summarizes only the 5 most mentioned entities, from 50 recent facts (`[official]` hindsight-api/hindsight_api/engine/retain/observation_regeneration.py:177). We summarize every mentioned entity from all of its facts: 185 calls against 94, and 1,130,000 characters against 530,000. Without these two, the numbers are close: 120 calls against 119, and 710,000 characters against 820,000. One answer reads 230 facts against 116, because reflect explores 300 by default and the official code 100 (`[official]` hindsight-api/hindsight_api/engine/memory_engine.py:2645). That accounts for 40,000 characters. To lower the cost, choose the setting that reads only new facts
+- §4.1.3 Eq. 2: which entities are compared (differs from the paper's text) → superseded by the later decision on §4.1.3 Eq. 2 (below)
+- §4.1.3 Eq. 2: which entities are compared (differs from the paper's text) → chose: the paper: the highest score among all canonical entities of the bank (e∈E in Eq. 2). `[ours]`, unlike the paper's text: the highest score after leaving out three kinds of candidates. (1) Entities whose names are less than half alike (normalized Levenshtein similarity below 0.5), unless all words of one name are in the other. (2) Names with different numbers. (3) Names listed side by side in one fact. An entity left out this way is not chosen even if its score is higher. The reason: co-occurrence (0.3) and time (0.2) alone give 0.5, so comparing with every entity merged unrelated organizations and places in a trial with a real model. The weights and the threshold of 0.6 are unchanged. The official mode only compares entities where one name contains the other (`[official]` hindsight-api/hindsight_api/engine/entity_resolver.py:120)
 
 ## How closely this follows the paper
 
@@ -631,7 +631,7 @@ What is disputed is a test, a label or a measurement command, not an observed be
 - form:library “Every public name has a docstring and type annotations, and the README …” (claude, left open after the allowed fix rounds): Behavior matches "Every public name has a docstring and type annotations, and the README shows how to call the main entry points with a short runnable example". open_memory (app/assembly.py:67-88) is typed and documented. A search of src/hindsight_memory found no class without a hand-written docstr…
 - `the production check-bench` (claude, left open after the allowed fix rounds): The earlier issue is not fixed. The timing itself is real: bench.py:49-62 migrates a PostgreSQL schema, fills it with FACTS = 10,000 facts and times 30 HindsightMemory.recall and 30 retain calls. p95_ms and retain_p95_ms come from perf_counter through p95_ms (bench.py:28-35, 57-62, 66-67), empty_re…
 - `the production check-install_smoke` (claude, left open after the allowed fix rounds): Not fixed. The install path is genuine: install_smoke.py:8 runs install.py --smoke, which installs the wheel into a fresh venv (install.py:26-31) and runs use_memory.py with that venv's python (:35-36). failures is computed from real API results plus the install-location check (use_memory.py:39-44,…
-- `the production check-public_api` (claude, left open after the allowed fix rounds) (this note exists only in Korean)
+- `the production check-public_api` (claude, left open after the allowed fix rounds) The earlier issue is not fixed. The item measures the public names that the package top level exports (each name in its __all__). tools/prod/public_api.py still walks the submodules with pkgutil.walk_packages, which never includes hindsight_memory itself
 - `the comparison with the authors' code` (claude, left open after the allowed fix rounds): Both runners pass the case inputs to real code. run_ours.py:443-454 calls Recaller.recall, and run_official.py:575-592 calls engine.recall_async. The other ops call the real functions too (e.g. run_ours.py:424-430 find_range vs run_official.py:551-558 extract_temporal_constraint). Only the LLM, emb…
 - Front matter “Each agent in H INDSIGHT is backed by a structured memory bank …” (codex, left open after the allowed fix rounds): The paper says a bank 'accumulates everything' and a reasoning layer uses it to answer, 'form opinions, and update beliefs'; memory.py:132-301 does this. The earlier finding is not fixed. The only Front matter “Each agent in H INDSIGHT is backed by a structured memory bank …” test (test_memory.py:89-109) checks accumulation and isolation. Its single reflect is on an empty…
 - Front matter “C ARA implements reflect by combining retrieved memories with an agent profile …” (codex, left open after the allowed fix rounds): The behavior is present (reflection.py:55-61, memory.py:276). The paper says reflect combines memories 'with an agent profile (name, background, and disposition behavioral parameters)'. The only Front matter “C ARA implements reflect by combining retrieved memories with an agent profile …” test (test_memory.py:433-464) builds its expected prompt with the product's own reflection_prompt (…
@@ -700,20 +700,20 @@ What is disputed is a test, a label or a measurement command, not an observed be
 
 ## Open review findings
 
-A reviewer raised these and they were not fixed within the allowed rounds. They are open, not resolved, and are listed here as known limitations.
+A reviewer raised these and they were not fixed within the allowed rounds. They are listed here as known limitations. Those that a later change fixed say so at the end; the others are open.
 
-- F1-2:F1 (important) repo/src/hindsight_memory/graph/links.py:121 Official semantic links never apply the within-batch top 5. 'Stored together' is taken to mean an equal `mentioned_at`, but `_as_official` (tempr/extraction.py:181-186) gives every fact of a retain its own time (+10 s × position). So …
+- F1-2:F1 (important) repo/src/hindsight_memory/graph/links.py:121 Official semantic links never apply the within-batch top 5. 'Stored together' is taken to mean an equal `mentioned_at`, but `_as_official` (tempr/extraction.py:181-186) gives every fact of a retain its own time (+10 s × position). So … Fixed since: facts stored together are recognized by the call that stored them, not by their time.
 - F1-2:F2 (important) repo/src/hindsight_memory/graph/entity_resolution.py:117 E:1 / F1-1:F6 is only fixed when one fact lists both names. 'Joan Smith' stored earlier and 'John Smith' mentioned later in another fact still merge. Name similarity 0.9 × 0.5 plus recency 0.2 is about 0.65, above the 0.6 …
-- F1-2:F3 (important) repo/src/hindsight_memory/app/command.py:146 F1-1:F8 is unchanged. `_open_model` still builds only Claude adapters, so `--model gpt-oss-120b` or `--answer-model gemini-3-pro` sends that name to Claude. The paper's OSS-20B, OSS-120B, Gemini-3 and GPT-OSS judge configurations cann…
+- F1-2:F3 (important) repo/src/hindsight_memory/app/command.py:146 F1-1:F8 is unchanged. `_open_model` still builds only Claude adapters, so `--model gpt-oss-120b` or `--answer-model gemini-3-pro` sends that name to Claude. The paper's OSS-20B, OSS-120B, Gemini-3 and GPT-OSS judge configurations cann… Partly changed since: names that begin with `gpt-` now go to OpenAI. Gemini is still not supported, and the GPT-OSS models were never tried.
 - P:method:J1 (important) : Extraction listed entities (Tableau Prep, Dynamics, Digital Wellbeing) that its own fact narrative never names. The program still linked them to that fact and asked for observations about them, sending text that does not contain the name. The model made up a connection, fo…
-- F2-1:F1 (important) README.md:103 The batch changes the README grade summary to 'A 0, B 0, C 206, D 158'. REPLICATION.md:146, the record the README summarizes and links to, still says 'A 62, B 144, C 105, D 53' with per-row A and B grades. Both add to 364, so the two published records contradict ea…
-- F4-3:F1 (important) repo/src/hindsight_memory/tempr/observations.py:64 F4-2:F1 and V:observation-fact-cap are still open. The diff only edits constants and a comment in config.py and leaves the production path unchanged. `refresh_next` and `ObservationRefresher` always pass a claim. So for an entit…
-- F4-3:F2 (important) repo/src/hindsight_memory/tempr/observations.py:66 The sweep list misses the place where the count limit actually leaves facts out. It lists only the probe with OBSERVED_FACTS and the official 50-fact slice. The loss happens at line 66: once the probe exceeds 100 facts, only `cl…
-- (this note exists only in Korean)
-- (this note exists only in Korean)
-- (this note exists only in Korean)
+- F2-1:F1 (important) README.md:103 The batch changes the README grade summary to 'A 0, B 0, C 206, D 158'. REPLICATION.md:146, the record the README summarizes and links to, still says 'A 62, B 144, C 105, D 53' with per-row A and B grades. Both add to 364, so the two published records contradict ea… Fixed since: neither file has those grades any more.
+- F4-3:F1 (important) repo/src/hindsight_memory/tempr/observations.py:64 F4-2:F1 and V:observation-fact-cap are still open. The diff only edits constants and a comment in config.py and leaves the production path unchanged. `refresh_next` and `ObservationRefresher` always pass a claim. So for an entit… Fixed since: by default a summary reads every fact that mentions the entity.
+- F4-3:F2 (important) repo/src/hindsight_memory/tempr/observations.py:66 The sweep list misses the place where the count limit actually leaves facts out. It lists only the probe with OBSERVED_FACTS and the official 50-fact slice. The loss happens at line 66: once the probe exceeds 100 facts, only `cl… Fixed since: by default no fact is left out; only the optional setting for new facts uses the count.
+- F5-4:F1 (important) src/hindsight_memory/evaluation/benchmark.py The full-context baseline gives each question sessions held after its asked_at time. The pilot question at 2023-05-28 06:47 received conversations from 07:17 and 21:04, so its answer used later information. Found in the review of the last fixes and left as it is.
+- F5-4:F2 (important) src/hindsight_memory/evaluation/benchmark.py The memory benchmark retains every session before answering any question. The answer to the same pilot question therefore recalled memories from later conversations. Found in the review of the last fixes and left as it is.
+- F5-4:F3 (important) src/hindsight_memory/tempr/observations.py The first fact is accepted even when it and the observations so far exceed request_tokens, so one summary request can go over the limit. Found in the review of the last fixes and left as it is.
 - P:baseline:J1 (important) : The question is timestamped 2023-05-28 06:47, but its request includes conversations from 07:17 and 21:04 that same day. Those future conversations supply the events the model compares, so the answer uses information unavailable when the question was asked. (calls [3]) […
-- (this note exists only in Korean)
+- P:method:J2 (important) : The answer request includes memories from conversations later than the question's time, 2023-05-28 06:47. It also gives the model only the day of the question, so the model can use those later memories. Still there in the pilot after the fixes. (calls [120])
 
 66 review call(s) meant for a model of another family were answered by a separate Claude session, because that model's usage limit was reached. A model of the same family is more likely to share its blind spots.
 
@@ -721,25 +721,25 @@ A reviewer raised these and they were not fixed within the allowed rounds. They 
 
 ## Known limitations (minor review findings left as they are)
 
-The last independent code review (60) rated these minor: they do not lose or corrupt data, so they were recorded instead of fixed. Each line gives the place, what happens and the suggested fix.
+The last independent code review (60) rated these minor: they do not lose or corrupt data, so they were recorded instead of fixed at the time. Each line gives the place and what happened. Where a later change fixed it, the line says so; otherwise it is still so, and some lines suggest a fix.
 
-- `A16` (this note exists only in Korean)
-- `A17` (this note exists only in Korean)
-- `A18` (this note exists only in Korean)
-- `A19` (this note exists only in Korean)
-- `A20` (this note exists only in Korean)
-- `A21` (this note exists only in Korean)
-- `B9` (this note exists only in Korean)
-- `B10` (this note exists only in Korean)
-- `B11` (this note exists only in Korean)
-- `B12` (this note exists only in Korean)
-- `B13` (this note exists only in Korean)
-- `B14` (this note exists only in Korean)
-- `B15` (this note exists only in Korean)
-- `B16` (this note exists only in Korean)
-- `B17` (this note exists only in Korean)
-- `B18` (this note exists only in Korean)
-- `B19` (this note exists only in Korean)
+- `A16` src/hindsight_memory/tempr/retrieval.py: if only the write that counts accesses failed, recall lost the facts it had found and raised StoreError. Fixed since: the failure is logged and the facts are returned.
+- `A17` src/hindsight_memory/tempr/retrieval.py: a reranker that returned too few scores made recall drop facts silently. Fixed since: a different number of scores raises ModelResponseError.
+- `A18` src/hindsight_memory/tempr/retrieval.py: the temporal channel was recognized by its place in a list, so a channel added before it would have mixed up the scores. Fixed since: channels have names. The number of threads per network is still a separate constant (4), which a new channel would have to raise.
+- `A19` src/hindsight_memory/app/assembly.py: open_memory fixed the embedder, reranker, token counter and date model, the command line could not choose the fidelity, and --full-context loaded all local models. Fixed since: open_memory takes tools, there is a --fidelity option, and --full-context opens no memory.
+- `A20` src/hindsight_memory/store/postgres.py: entities were locked in two different orders for names outside ASCII, so adding and deleting facts at the same time could deadlock. This was found by reading and not reproduced. Fixed since: the rows are locked in the order of name_key COLLATE "C".
+- `A21` src/hindsight_memory/timeline/date_ranges.py: describe_period was not used by the product, and ObservationWriter.refresh_stale only by tests. Partly fixed since: describe_period is gone; refresh_stale is still only used by tests.
+- `B9` src/hindsight_memory/store/migrations.py: with a pool whose row_factory is dict_row, migrating an existing schema failed with a misleading StoreError. Fixed since: the migration sets its own row type.
+- `B10` src/hindsight_memory/engine/memory.py: in the official mode, a store failure while updating observations raised StoreError after the facts were already stored, although the documentation says that nothing is stored then. Fixed since: that failure is logged and the outcome is returned.
+- `B11` src/hindsight_memory/app/command.py: save and load opened every model although they only move rows, so a machine for backups needed the models. Partly fixed since: save opens no model; load still does.
+- `B12` src/hindsight_memory/app/command.py: retain ended with a traceback on a file that is not UTF-8. Fixed since: it reports the file name as an invalid argument.
+- `B13` src/hindsight_memory/timeline/periods.py: in the official mode, queries such as `December 9999` and `March 0000` raised ValueError. Fixed since: a year that cannot be a date is no longer read as one.
+- `B14` src/hindsight_memory/tempr/extraction.py: an extracted fact with only 'N/A' or empty fields was stored with an empty text. Fixed since: such facts are left out and the causes are numbered without them.
+- `B15` src/hindsight_memory/engine/memory.py: set_profile always overwrites, so an app that calls it at every start, as the README example does, loses the background that extend_background added. Partly fixed since: the store has create_bank, which leaves an existing bank alone, and the command line uses it; HindsightMemory has no such method and the README example still calls set_profile. (suggested fix: add a method that keeps an existing bank, and use it in the README.)
+- `B16` src/hindsight_memory/tempr/retrieval.py: Settings.visits also sets how many facts each channel returns, and so how many the reranker reads. In a bank of 4,000 facts the cross-encoder got 774 at LOW, 2,019 at MID and 4,000 at HIGH in one call. The delay with a real model was not measured. (suggested fix: separate settings for the channels and the reranker.)
+- `B17` src/hindsight_memory/tempr/observations.py: each update of an entity reads all of its facts with their vectors. On PostgreSQL this took 0.16 s for 1,000 facts and 1.38 s for 20,000, so an entity that appears in nearly every conversation makes retain cost more as the bank grows. The default now summarizes from all facts, as the paper says, so it needs their texts; the official mode still reads all and keeps the latest 50. (suggested fix: read without vectors, and use the limit of list_facts_about in the official mode.)
+- `B18` src/hindsight_memory/cara/opinions.py: reinforce, a second way to store opinions, was not used by the product, and BankStore.revise_opinion and schemas.Verdict existed only for it or for nothing. Partly fixed since: reinforce now stores in the same way as retain, and Verdict is used by the official judge; reinforce and revise_opinion are still only used by tests.
+- `B19` src/hindsight_memory/tempr/retrieval.py: after close(), recall raises RuntimeError (cannot schedule new futures after shutdown) instead of an error of this package, while retain still stores and only its request to update observations is dropped. (suggested fix: remember that the memory is closed and raise the same HindsightError everywhere.)
 
 Production checks (each must print measured values):
 
@@ -806,7 +806,7 @@ Our scripts profiled the main workload and called every place taking at least 10
 
 Official code baseline: not measured (The authors' engine only runs as a server with its own PostgreSQL and task worker. In the offline image its language model, embedder, reranker and tokenizer are stand-ins, so its time would mostly be that of starting the database.).
 
-(this note exists only in Korean)
+Collectors not available (recorded, not substituted): fake:asyncio and real:asyncio: the package does not use asyncio, so there is nothing to look at; fake:py-spy and real:py-spy: py-spy was not on the PATH (pip install py-spy); official: the authors' engine only runs as a server with its own PostgreSQL and task worker, as described above.
 
 Main workload (fake): wall 35.2s, peak memory (RSS) 196.5 MB.
 Main workload (real): wall 110s, peak memory (RSS) 824.7 MB.
@@ -1477,8 +1477,8 @@ Reproduction: 0 of 0 measured numbers within the stated bound. They come from 0 
 | Table 4 “Accuracy (%) by question type and overall for prior memory systems and …” | states no number to reproduce | The row describes the data, the setup or a comparison and has no number of its own to reproduce. |
 | Method “7.5 R ESULTS ON L O C O M O Table 4 …” | states no number to reproduce | The row describes the data, the setup or a comparison and has no number of its own to reproduce. |
 | Appendix A.4 LongMemEval Judge Prompts “A.4 L ONG M EM E VAL J UDGE P ROMPTS The …” | states no number to reproduce | The row describes the data, the setup or a comparison and has no number of its own to reproduce. |
-| Baseline results “For LongMemEval (Table 3), baseline scores for Full-context GPT-4o, Zep (GPT-4o), and …” | out of scope | (this note exists only in Korean) |
-| Baseline results “For LoCoMo (Table 4), baseline scores for Backboard, Memobase, Zep, Mem0, Mem0-Graph, …” | out of scope | (this note exists only in Korean) |
+| Baseline results “For LongMemEval (Table 3), baseline scores for Full-context GPT-4o, Zep (GPT-4o), and …” | out of scope | The baseline scores for LongMemEval are copied from Supermemory's report, with GPT-4o as the judge. Conflict: another sentence says that GPT-OSS-120B judged every method. Decision: the copied scores and our scores have different judges. The sentence only says where scores come from, so there is no behavior to implement or measure |
+| Baseline results “For LoCoMo (Table 4), baseline scores for Backboard, Memobase, Zep, Mem0, Mem0-Graph, …” | out of scope | The baseline scores for LoCoMo are copied from Backboard's published results. The sentence only says where scores come from, so there is no behavior to implement or measure |
 | Front matter “and outperforms full-context GPT-4o.” | needs compute, data or time beyond one machine | A run on all 500 questions of LongMemEval costs far more than this reproduction may spend. |
 | Front matter “Scaling the backbone further pushes Hindsight to 91.4% on LongMemEval” | needs compute, data or time beyond one machine | A run on all 500 questions of LongMemEval costs far more than this reproduction may spend. |
 | Front matter “and up to 89.61% on LoCoMo (vs. 75.78% for the strongest prior …” | needs compute, data or time beyond one machine | Needs all ten conversations with this other backbone; one conversation was measured, against the row for the backbone that does every task. |
