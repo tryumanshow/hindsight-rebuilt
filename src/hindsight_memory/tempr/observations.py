@@ -68,10 +68,16 @@ class ObservationWriter:
         else:
             facts = self._store.list_facts_about(bank_id, [entity.entity_id], OBSERVED_NETWORKS)
         unread = deque(facts)
+        set_aside: list[Fact] = []
         while unread:
             part = self._take_part(entity, observations, unread)
+            if not part:  # no fact fits beside this summary, so it is kept as it is and a new one begins
+                set_aside += observations
+                observations = []
+                continue
             # What was observed so far stands for facts that are not in this part: an empty answer does not erase it.
             observations = self._summarize(entity, [*observations, *part]) or observations
+        observations = [*set_aside, *observations]
         self._store.replace_observations(bank_id, entity.entity_id, observations, claimed.mentions if claimed else None)
         return observations
 
@@ -84,13 +90,16 @@ class ObservationWriter:
         return self._store.list_facts_about(bank_id, about, [Network.OBSERVATION])
 
     def _take_part(self, entity: Entity, observed: Sequence[Fact], unread: deque[Fact]) -> list[Fact]:
-        """Take the next facts that fit into one request with what was observed so far. A fact is never cut."""
+        """Take the next facts that fit into one request with what was observed so far, or none.
+
+        A fact is never cut. One that is too long even without a summary gets a request of its own.
+        """
         prompt = self._write_prompt(entity, observed)
         used = self._count_tokens(prompt.system) + self._count_tokens(prompt.user)
         part: list[Fact] = []
         while unread:
             used += self._count_tokens(format_facts([unread[0]]))
-            if part and used > self._settings.request_tokens:
+            if (part or observed) and used > self._settings.request_tokens:
                 break
             part.append(unread.popleft())
         return part

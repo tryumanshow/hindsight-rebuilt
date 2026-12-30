@@ -211,6 +211,8 @@ class SummarySettings:
     scope: SummaryScope = SummaryScope.EVERY_FACT
     # The paper does not say what to do with facts that do not fit into one request. Here they are read in parts, each
     # together with the summary of the parts before it.  [ours]
+    # A summary that leaves no room for the next fact is kept as it is, and a new one begins. Only a fact that is too
+    # long by itself makes a longer request, because no fact is cut.  [ours]
     request_tokens: int = SUMMARY_TOKENS
 
     def __post_init__(self) -> None:

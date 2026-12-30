@@ -283,6 +283,23 @@ def test_no_request_outgrows_its_limit_by_the_summary_it_carries(store: MemorySt
     assert [number for part in facts_read(model) for number in part] == [*range(120)]
 
 
+@pytest.mark.parametrize("scope", list(SummaryScope))
+def test_a_summary_that_leaves_no_room_for_a_fact_is_set_aside(store: MemoryStore, scope: SummaryScope) -> None:
+    """Every fact fits into a request, but not beside this summary. Nothing is lost and no request is too long."""
+    filled(store, *map(about_a, range(120)), entities=[entity("a")])
+    long = ObservationExtractionResponse.model_validate({"observations": [{"observation": "sums it up " * 200}]})
+    refresher, model = writer(store, long, SummarySettings(scope, request_tokens=600))
+    assert refresher.refresh_stale("b") == 1
+    store.add_facts("b", [about_a(120)], [], [])
+    before = len(model.prompts)
+    assert refresher.refresh_stale("b") == 1
+    sizes = [WordCounter().count_tokens(f"{prompt.system} {prompt.user}") for prompt in model.prompts]
+    assert max(sizes) <= 600
+    assert [number for part in facts_read(model)[:before] for number in part] == [*range(120)]
+    assert facts_read(model)[-1][-1] == 120
+    assert len(store.list_facts_about("b", ["a"], [Network.OBSERVATION])) > 2
+
+
 def test_a_long_summary_without_new_facts_asks_nothing(store: MemoryStore) -> None:
     filled(store, *map(about_a, range(120)), entities=[entity("a")])
     refresher, model = summed_up(store)
