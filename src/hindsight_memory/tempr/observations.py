@@ -171,8 +171,18 @@ class ObservationWriter:
             bank_id: The bank.
 
         Returns:
-            The entity, or None when there is none left. If its refresh fails, nobody else gets it until it is mentioned
-            again or the lease ends.
+            The entity, or None when there is none left. If its refresh fails, nobody else gets it until it is released
+            or mentioned again, or the lease ends.
 
         """
         return next(iter(self._store.claim_stale_entities(bank_id, 1)), None)
+
+    def release(self, bank_id: str, claimed: StaleEntity) -> None:
+        """Give back an entity that could not be refreshed, so that anyone may take it.
+
+        Args:
+            bank_id: The bank.
+            claimed: What `claim_next` returned.
+
+        """
+        self._store.release_stale_entity(bank_id, claimed.entity.entity_id, claimed.mentions)

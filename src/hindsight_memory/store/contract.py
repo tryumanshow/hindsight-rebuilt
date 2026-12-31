@@ -249,6 +249,17 @@ class BankStore(Protocol):
         """
         ...
 
+    def release_stale_entity(self, bank_id: str, entity_id: str, claimed: int) -> None:
+        """End a lease early, because the refresh failed. Without this nobody could take the entity until it ends.
+
+        Args:
+            bank_id: The bank.
+            entity_id: The entity.
+            claimed: The `mentions` of the claim. A newer claim keeps its lease.
+
+        """
+        ...
+
 
 class FactSearch(Protocol):
     """Finds facts and entities. Every method returns a bounded number of them."""

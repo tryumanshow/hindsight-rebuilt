@@ -223,6 +223,31 @@ def test_a_new_mention_is_summarized_although_the_last_summary_failed(open_memor
     assert memory.wait_for_observations(30, "b")
 
 
+def test_a_summary_that_failed_is_written_after_a_restart(open_memory: OpenMemory, store: MemoryStore) -> None:
+    before = open_memory(observe=fail)
+    before.retain("b", say("hello"))
+    assert not before.wait_for_observations(30, "b")
+    before.close()
+    after = open_memory()
+    after.recall("b", "What about Alice?", 100)
+    assert after.wait_for_observations(30, "b")
+    assert [each.text for each in store.list_page("b", "", 99) if each.network is Network.OBSERVATION] == [
+        "Alice talks"
+    ]
+
+
+def test_a_released_lease_can_be_taken_again_but_not_a_newer_one(store: MemoryStore) -> None:
+    filled(store, about("1", "a"), entities=[entity("a")])
+    (late,) = store.claim_stale_entities("b", 9)
+    assert store.claim_stale_entities("b", 9) == []
+    store.release_stale_entity("b", "a", late.mentions)
+    assert [each.mentions for each in store.claim_stale_entities("b", 9)] == [late.mentions]
+    store.add_facts("b", [about("2", "a")], [], [])
+    assert len(store.claim_stale_entities("b", 9)) == 1
+    store.release_stale_entity("b", "a", late.mentions)
+    assert store.claim_stale_entities("b", 9) == []
+
+
 def about_a(number: int, days_ago: int = 0) -> Fact:
     said = replace(fact(f"{number:04}", text=f"fact {number:04}"), entity_ids=("a",))
     return replace(said, mentioned_at=NOW - timedelta(days=days_ago))

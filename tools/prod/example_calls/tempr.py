@@ -88,6 +88,11 @@ EXAMPLES: Examples = {
         "claimed": StaleEntity(ann(), 1, ("f",)),
     },
     "hindsight_memory.tempr.observations.ObservationWriter.claim_next": lambda: {"self": writer(), "bank_id": "b"},
+    "hindsight_memory.tempr.observations.ObservationWriter.release": lambda: {
+        "self": writer(),
+        "bank_id": "b",
+        "claimed": StaleEntity(ann(), 1, ("f",)),
+    },
     "hindsight_memory.tempr.observations.ObservationWriter.refresh_next": lambda: {"self": writer(), "bank_id": "b"},
     "hindsight_memory.tempr.observations.ObservationWriter.refresh_stale": lambda: {"self": writer(), "bank_id": "b"},
     "hindsight_memory.tempr.retention.FactRecorder": lambda: {

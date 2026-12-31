@@ -208,7 +208,7 @@ Notes:
 ## 아키텍처
 
 - **모듈러 모놀리스(modular monolith):** 내 프로세스 안에서 도는 라이브러리 하나이고, 단위마다 폴더가 따로 있습니다 ([`HindsightMemory`](src/hindsight_memory/engine/memory.py#L72-L442)).
-- **포트와 어댑터(ports and adapters):** 방법을 담은 코드는 모델과 저장소의 규격만 알고, 실제 연결은 별도 클래스가 맡습니다 ([`MemoryStore`](src/hindsight_memory/store/contract.py#L414-L415), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L718)).
+- **포트와 어댑터(ports and adapters):** 방법을 담은 코드는 모델과 저장소의 규격만 알고, 실제 연결은 별도 클래스가 맡습니다 ([`MemoryStore`](src/hindsight_memory/store/contract.py#L425-L426), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L737)).
 - **import 방향**은 왼쪽에서 오른쪽뿐이고 테스트로 확인합니다: `app`, `testing` → `adapters`, `official` → `evaluation` → `engine` → `tempr`, `cara` → `prompting`, `timeline`, `store` → `graph`, `ranking` → `core`. 저장소의 규격은 저장소 구현과 같은 폴더에 있습니다. 아래 이유는 설계를 확정한 뒤에 적었습니다.
 
 | 선택 | 이유 | 고르지 않은 방법 | 대가 | 누구의 이유 |

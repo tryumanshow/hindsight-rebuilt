@@ -395,6 +395,24 @@ class InProcessMemoryStore:
                 for entity_id in free
             ]
 
+    def release_stale_entity(self, bank_id: str, entity_id: str, claimed: int) -> None:
+        """End a lease early, because the refresh failed. Without this nobody could take the entity until it ends.
+
+        Args:
+            bank_id: The bank.
+            entity_id: The entity.
+            claimed: The `mentions` of the claim. A newer claim keeps its lease.
+
+        Raises:
+            InvalidArgumentError: `claimed` is below 1.
+
+        """
+        require_positive("claimed", claimed)
+        with self._lock:
+            freshness = self._get_bank(bank_id).freshness.get(entity_id)
+            if freshness is not None and freshness.claimed == claimed:
+                freshness.leased_until = 0.0
+
     def search_by_similarity(self, scope: SearchScope, embedding: Embedding, limit: int) -> list[RankedFact]:
         """Find the facts most similar to a vector.
 

@@ -351,6 +351,25 @@ class PostgresMemoryStore:
                 for row in claimed
             ]
 
+    def release_stale_entity(self, bank_id: str, entity_id: str, claimed: int) -> None:
+        """End a lease early, because the refresh failed. Without this nobody could take the entity until it ends.
+
+        Args:
+            bank_id: The bank.
+            entity_id: The entity.
+            claimed: The `mentions` of the claim. A newer claim keeps its lease.
+
+        Raises:
+            InvalidArgumentError: `claimed` is below 1.
+
+        """
+        require_positive("claimed", claimed)
+        with self._transaction(bank_id) as cursor:
+            cursor.execute(
+                "UPDATE entities SET leased_until = now() WHERE bank_id = %s AND entity_id = %s AND claimed = %s",
+                (bank_id, entity_id, claimed),
+            )
+
     def search_by_similarity(self, scope: SearchScope, embedding: Embedding, limit: int) -> list[RankedFact]:
         """Find the facts most similar to a vector.
 

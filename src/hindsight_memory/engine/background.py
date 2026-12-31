@@ -9,6 +9,7 @@ from hindsight_memory.core.errors import (
     InvalidArgumentError,
     ModelResponseError,
     ModelUnavailableError,
+    StoreError,
 )
 from hindsight_memory.store.contract import StaleEntity
 from hindsight_memory.tempr.observations import ObservationWriter
@@ -77,13 +78,30 @@ class ObservationRefresher:
             return is_idle and not has_failed
 
     def close(self) -> None:
-        """Finish the entity at hand and stop."""
+        """Finish the entity at hand, give back what failed, and stop.
+
+        This process will not retry them. Without the release, the next one would find nothing to do and call the
+        bank up to date until the leases ended.
+        """
         with self._changed:
             self._is_closed = True
             self._waiting.clear()
             self._changed.notify_all()
         if self._worker is not None:
             self._worker.join()
+        for bank_id, failed in self._failed.items():
+            self._release(bank_id, failed)
+        self._failed.clear()
+
+    def _release(self, bank_id: str, failed: list[StaleEntity]) -> None:
+        """End the leases of entities that could not be refreshed. If that fails too, they end by themselves."""
+        try:
+            for claimed in failed:
+                self._writer.release(bank_id, claimed)
+        except BankNotFoundError:
+            pass  # it was deleted meanwhile, and the leases with it
+        except StoreError:
+            logger.exception("the leases of bank %s were not ended early", bank_id)
 
     def _has_work(self, bank_id: str | None) -> bool:
         """Tell whether a bank, or any bank, is waiting or being refreshed. The caller holds the lock."""

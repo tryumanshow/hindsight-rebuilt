@@ -208,7 +208,7 @@ Notes:
 ## Architecture
 
 - **Modular monolith:** one library that runs inside your process, with a folder for each part ([`HindsightMemory`](src/hindsight_memory/engine/memory.py#L72-L442)).
-- **Ports and adapters:** the method knows only contracts for the models and the store, and separate classes fulfil them ([`MemoryStore`](src/hindsight_memory/store/contract.py#L414-L415), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L718)).
+- **Ports and adapters:** the method knows only contracts for the models and the store, and separate classes fulfil them ([`MemoryStore`](src/hindsight_memory/store/contract.py#L425-L426), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L737)).
 - **Direction of imports**, from left to right only, checked by a test: `app`, `testing` → `adapters`, `official` → `evaluation` → `engine` → `tempr`, `cara` → `prompting`, `timeline`, `store` → `graph`, `ranking` → `core`. The contract for stores is in the same folder as the stores. We wrote the reasons below down only after the design was fixed.
 
 | Choice | Why | What we did not choose | What it costs | Whose reason |

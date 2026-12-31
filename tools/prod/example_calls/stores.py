@@ -38,6 +38,7 @@ def store_examples(name: str, make: Callable[[], Any]) -> dict[str, Example]:
         "list_links": {"scope": scope, "fact_ids": ["f"], "limit": 5},
         "list_transcripts": {"bank_id": "b", "batch_ids": ["day"]},
         "list_page": {"bank_id": "b", "after_id": "a", "limit": 5},
+        "release_stale_entity": {"bank_id": "b", "entity_id": "ann", "claimed": 1},
         "replace_observations": {
             "bank_id": "b",
             "entity_id": "ann",
