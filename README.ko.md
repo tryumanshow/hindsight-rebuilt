@@ -21,8 +21,7 @@
 - **모델:** 메모리 작성, 답변, 채점에 모두 Claude Haiku 5.5를 썼습니다. 논문은 GPT-OSS-20B, GPT-OSS-120B, Gemini-3 Pro를 썼고 채점은 GPT-OSS-120B가 했습니다. 이 모델들로는 측정하지 않았습니다. 모델의 능력과 채점하는 모델에 따라 결과가 달라질 수 있습니다.
 - **측정 조건:** 긴 대화에 대한 질문을 모은 벤치마크 LoCoMo에서 대화 하나(`conv-30`)를 썼습니다. 모두 한 번씩만 측정했습니다. 저자 코드는 2026-12-26, 나머지 둘은 2026-12-30에 측정했습니다. 12월 30일 측정에는 이 코드의 [첫 공개 버전](MEASUREMENTS.md#conv-30)을 썼고, 그 뒤로 코드가 바뀌었습니다.
 - **논문의 조건으로는 실행하지 못했습니다.** 논문은 LongMemEval에서 GPT-OSS-20B로 이득을 보고합니다. 메모리가 83.6%, 대화 전체가 39.0%입니다. 그 데이터셋의 대화는 약 115,000 토큰입니다. 여기서 쓴 대화는 약 12,700 토큰이라 프롬프트에 모두 들어갑니다.
-- **더 긴 대화에서는 메모리가 뚜렷하게 낮았습니다.** `conv-43`(178문항)에서 메모리는 77.0, 대화 전체는 83.7로 차이는 -6.7(-11.9 ~ -1.6)입니다. `conv-47`(150문항)에서는 88.7 대 90.0으로 뚜렷한 차이가 없습니다. 두 대화에서 메모리가 읽은 토큰은 대화 전체의 4분의 1쯤입니다. 이 코드의 이전 버전으로 측정한 값입니다.
-- 메모리의 점수가 더 낮은 이유는 모릅니다.
+- **더 긴 대화에서는 메모리가 뚜렷하게 낮았습니다.** `conv-43`(178문항)에서 메모리는 77.0, 대화 전체는 83.7로 차이는 -6.7(-11.9 ~ -1.6)입니다. `conv-47`(150문항)에서는 88.7 대 90.0으로 뚜렷한 차이가 없습니다. 두 대화에서 메모리가 읽은 토큰은 대화 전체의 4분의 1쯤입니다. 이 코드의 이전 버전으로 측정한 값입니다. 메모리의 점수가 더 낮은 이유는 모릅니다.
 
 모든 측정 결과와 틀린 문항, 논문 수치와 어디까지 비교할 수 있는지는 [MEASUREMENTS.md](MEASUREMENTS.md)(영어)에 있습니다.
 
@@ -194,8 +193,7 @@ Notes:
 - **다시 시작해도 기억 유지하기:** 위 코드처럼 `save_bank`로 기억을 파일에 저장하고 `load_bank`로 다시 읽습니다. 여러 프로세스가 기억을 함께 쓴다면 [PostgreSQL을 사용합니다](USING.ko.md#keep).
 - **내 모델 쓰기:** `open_model`에 다른 모델 이름이나 `via`를 넣습니다. `write_text`와 `write_structured` 메서드가 있는 객체를 직접 만들어 `open_memory`에 넘겨도 됩니다. [모델 호출 방식](USING.ko.md#models).
 - **어떤 에이전트에나 쓰는 함수 두 개:** [`examples/agent_memory.py`](examples/agent_memory.py)에 답변 전에 부르는 `recall`과 답변 후에 부르는 `store`가 있습니다. `store`는 모델을 호출해 20초쯤 걸리므로, 사용자가 기다리지 않는 곳에서 실행하세요.
-- **Claude Code:** [`examples/claude_code_hook.py`](examples/claude_code_hook.py)는 이 두 함수를 훅에서 부릅니다. 훅은 매번 새 프로세스로 시작해 로컬 모델을 불러오므로, 질문할 때마다 9~16초가 더 걸립니다. [설정 방법](USING.ko.md#agent).
-- MCP 서버는 없습니다.
+- **Claude Code:** [`examples/claude_code_hook.py`](examples/claude_code_hook.py)는 이 두 함수를 훅에서 부릅니다. 훅은 매번 새 프로세스로 시작해 로컬 모델을 불러오므로, 질문할 때마다 9~16초가 더 걸립니다. [설정 방법](USING.ko.md#agent). MCP 서버는 없습니다.
 
 ## 작동 방식
 
@@ -206,6 +204,18 @@ Notes:
 | 검색 (§4.2) | 의미, 키워드, 그래프, 시간의 네 가지 검색을 동시에 실행합니다. 순위를 합쳐 재정렬한 뒤 토큰 예산에 맞춰 자릅니다. | [`fuse_rankings`](src/hindsight_memory/ranking/fusion.py#L14-L34) | [four lists are merged with k 60](tests/spec/test_retrieval.py#L552-L566) |
 | 의견 갱신 (§5.5) | 새 사실이 들어오면 의견을 정해진 폭만큼 강화하거나 약화합니다. 모델은 둘 중 어느 쪽인지만 판단합니다. | [`update_confidence`](src/hindsight_memory/cara/opinions.py#L35-L50) | [example of opinion evolution](tests/spec/test_opinions__evidence.py#L356-L377) |
 | 답변 (§5.4) | 메모리 뱅크의 성격은 시스템 메시지에 넣습니다. 답변은 의견을 추출하는 두 번째 요청에 넣습니다. | [`answer_query`](src/hindsight_memory/cara/reflection.py#L67-L91) | [the steps of reflect](tests/spec/test_memory.py#L433-L463) |
+
+## 아키텍처
+
+- **모듈러 모놀리스(modular monolith):** 내 프로세스 안에서 도는 라이브러리 하나이고, 단위마다 폴더가 따로 있습니다 ([`HindsightMemory`](src/hindsight_memory/engine/memory.py#L72-L442)).
+- **포트와 어댑터(ports and adapters):** 방법을 담은 코드는 모델과 저장소의 규격만 알고, 실제 연결은 별도 클래스가 맡습니다 ([`MemoryStore`](src/hindsight_memory/store/contract.py#L414-L415), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L718)).
+- **import 방향**은 왼쪽에서 오른쪽뿐이고 테스트로 확인합니다: `app`, `testing` → `adapters`, `official` → `evaluation` → `engine` → `tempr`, `cara` → `prompting`, `timeline`, `store` → `graph`, `ranking` → `core`. 저장소의 규격은 저장소 구현과 같은 폴더에 있습니다. 아래 이유는 설계를 확정한 뒤에 적었습니다.
+
+| 선택 | 이유 | 고르지 않은 방법 | 대가 | 누구의 이유 |
+|---|---|---|---|---|
+| 사실, 연결, 벡터를 PostgreSQL 하나에, 또는 프로세스 안에 함께 둡니다. | 사실과 그 연결이 함께 저장되거나 아예 저장되지 않습니다. | 그래프 데이터베이스와 벡터 데이터베이스를 따로 두는 방법. | PostgreSQL에 `pgvector` 확장이 필요하고, 그래프 검색은 한 단계마다 데이터베이스를 다시 조회합니다. | 우리 |
+| 사람과 사물의 요약은 뒤에서 따로 씁니다. | 대화를 저장할 때 요약이 끝나기를 기다리지 않아도 됩니다. | 저장이 끝나기 전에 요약까지 고치는 방법. | 저장한 직후에는 요약이 최신이 아닐 수 있습니다. | 논문 |
+| 저자 코드가 다르게 하는 부분은 `official` 폴더에 모았습니다. | 기본 동작은 논문을 따르면서, 저자 방식으로도 실행할 수 있습니다. | 단계마다 스위치를 넣는 방법. | 일부 단계는 두 벌이라 둘 다 관리해야 합니다. | 우리 |
 
 ## 논문이 명확하지 않은 부분과 우리의 선택
 
@@ -218,15 +228,12 @@ Notes:
 
 ## 한계와 남은 결함
 
-- 논문과 다른 점 3건(high 1, low 2)을 남은 결함으로 기록했고, 모두 실패하는 테스트로 확인했습니다. 기록은 [REPLICATION.md](REPLICATION.md#proven-defects-left-open-3)(영어)에 있습니다.
+- 논문과 다른 점 3건(high 1, low 2)을 남은 결함으로 기록했고, 모두 실패하는 테스트로 확인했습니다. 기록은 [REPLICATION.md](REPLICATION.md#proven-defects-left-open-3)(영어)에 있습니다. 논문의 문장마다 어떻게 확인했는지는 [REPLICATION.md](REPLICATION.md)(영어)에 있습니다.
   - (high) **이름 비교:** 논문의 Eq. 2는 이름을 저장된 모든 개체와 비교합니다. 기본 설정은 절반 이상 비슷하거나, 한 이름의 단어가 모두 다른 이름에 들어 있을 때만 비교합니다. 모두 비교했더니 관계없는 기관과 장소가 하나로 합쳐져서 이렇게 두었습니다. 그래서 "NYC"와 "New York City"처럼 모양이 다른 이름은 같은 대상이어도 따로 저장되고, 관련된 사실이 서로 연결되지 않습니다. 검토 의견은 갈렸습니다. 한 번은 Eq. 2를 어긴 결함이라고 했고, 이후 두 번은 기록해 둔 차이로 인정했습니다.
   - (low) **채점 온도:** 논문은 temperature 0으로 채점합니다. 벤치마크는 OpenAI API에는 0을 보냅니다. Claude 모델과 `codex exec`는 temperature를 받지 않는데, 이 레포의 점수는 Claude가 채점했습니다. 그래서 같은 답을 다시 채점하면 점수가 조금 달라질 수 있습니다.
   - (low) **논문의 모델:** GPT-OSS는 OpenAI API 형식을 쓰는 서버에 연결해서 쓸 수 있습니다(`OPENAI_BASE_URL` 설정). 모델을 흉내 낸 서버로만 확인했고 실제 모델로는 실행하지 않았습니다. Gemini는 지원하지 않습니다. 그래서 이 레포의 점수로는 논문의 모델을 썼을 때의 결과를 알 수 없습니다.
-- 실제 모델로 전체를 테스트한 뒤에 코드가 바뀌었습니다. Anthropic API, OpenAI API, `codex exec`로 호출하는 방식은 테스트하지 않았습니다. 많은 요청이 동시에 들어올 때의 동작도 테스트하지 않았습니다.
-- 논문의 조건(LongMemEval, GPT-OSS)으로 실행하지 못했으므로, 그 조건에서 이득이 나오는지는 아직 모릅니다.
+- 실제 모델로 전체를 테스트한 뒤에 코드가 바뀌었습니다. Anthropic API, OpenAI API, `codex exec`로 호출하는 방식은 테스트하지 않았습니다. 많은 요청이 동시에 들어올 때의 동작도 테스트하지 않았습니다. 논문의 조건(LongMemEval, GPT-OSS)으로 실행하지 못했으므로, 그 조건에서 이득이 나오는지는 아직 모릅니다.
 - "John Smith"와 "Joan Smith"처럼 비슷한 이름은 다른 사람이어도 하나로 합쳐질 수 있습니다. [기준 바꾸기](USING.ko.md#names).
 - 자주 언급되는 개체는 비용이 많이 듭니다. 새 사실이 생길 때마다 모델이 그 개체의 사실을 모두 다시 읽기 때문입니다. [비용을 줄이는 옵션](USING.ko.md#summaries).
 - 같은 대화를 두 번 저장하면 중복으로 들어갑니다. 연결이 끊겨 다시 보낸 경우에도 마찬가지입니다.
 - "two weeks from today" 같은 일부 시간 표현은 날짜 모델이 있어야 찾습니다. [해당하는 표현](USING.ko.md#dates).
-
-논문의 문장마다 어떻게 확인했는지는 [REPLICATION.md](REPLICATION.md)(영어)에 있습니다.

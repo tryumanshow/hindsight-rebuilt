@@ -21,8 +21,7 @@ Memory for language model agents. It stores what the agent was told separately f
 - **Models:** we used Claude Haiku 5.5 for the memory, the answers and the grading. The paper uses GPT-OSS-20B, GPT-OSS-120B and Gemini-3 Pro, with GPT-OSS-120B as the judge. We measured none of these. How capable the model is, and which model grades, can affect the results.
 - **Setup:** one conversation (`conv-30`) of LoCoMo, a benchmark of questions about long conversations. Each row was run once: the authors' code on 2026-12-26, the other two on 2026-12-30. The two runs of 2026-12-30 used [the first published version](MEASUREMENTS.md#conv-30) of this code, which has changed since.
 - **The paper's setting was not run.** The paper reports its gain on LongMemEval with GPT-OSS-20B: 83.6% against 39.0% for the full conversation. Conversations there have about 115,000 tokens. The one here has about 12,700 and fits into the prompt.
-- **On a longer conversation the memory was clearly worse.** On `conv-43` (178 questions) it scored 77.0 against 83.7, a difference of -6.7 (-11.9 to -1.6). On `conv-47` (150 questions) it scored 88.7 against 90.0, which is no clear difference. In both it read about a quarter of the tokens. These runs used earlier versions of this code.
-- We do not know why the memory scores lower.
+- **On a longer conversation the memory was clearly worse.** On `conv-43` (178 questions) it scored 77.0 against 83.7, a difference of -6.7 (-11.9 to -1.6). On `conv-47` (150 questions) it scored 88.7 against 90.0, which is no clear difference. In both it read about a quarter of the tokens. These runs used earlier versions of this code. We do not know why the memory scores lower.
 
 [MEASUREMENTS.md](MEASUREMENTS.md) has every run, the questions that were lost and how far these numbers can be compared with the paper's.
 
@@ -194,8 +193,7 @@ Notes:
 - **Keep it after a restart:** `save_bank` writes the memory to a file and `load_bank` reads it back, as above. If several processes share the memory, [use PostgreSQL](USING.md#keep).
 - **Your own model:** pass another name or `via` to `open_model`, or give `open_memory` your own object with the methods `write_text` and `write_structured`. [How to call a model](USING.md#models).
 - **Two functions for any agent:** [`examples/agent_memory.py`](examples/agent_memory.py) has `recall` for before the answer and `store` for after it. `store` calls the model and takes about 20 seconds, so run it where nobody waits.
-- **Claude Code:** [`examples/claude_code_hook.py`](examples/claude_code_hook.py) calls these two functions from hooks. The lookup adds 9 to 16 seconds to every prompt, because each hook starts a new process and loads the local models. [Setting it up](USING.md#agent).
-- There is no MCP server.
+- **Claude Code:** [`examples/claude_code_hook.py`](examples/claude_code_hook.py) calls these two functions from hooks. The lookup adds 9 to 16 seconds to every prompt, because each hook starts a new process and loads the local models. [Setting it up](USING.md#agent). There is no MCP server.
 
 ## How it works
 
@@ -206,6 +204,18 @@ Notes:
 | Search (§4.2) | Four searches run at once: by meaning, words, graph and time. Their rankings are merged, reranked and cut to a token budget. | [`fuse_rankings`](src/hindsight_memory/ranking/fusion.py#L14-L34) | [four lists are merged with k 60](tests/spec/test_retrieval.py#L552-L566) |
 | Update opinions (§5.5) | New facts strengthen or weaken an opinion by a fixed step. The model only decides which of the two applies. | [`update_confidence`](src/hindsight_memory/cara/opinions.py#L35-L50) | [example of opinion evolution](tests/spec/test_opinions__evidence.py#L356-L377) |
 | Answer (§5.4) | The profile of the memory goes into the system message. The answer goes into a second request, which extracts opinions from it. | [`answer_query`](src/hindsight_memory/cara/reflection.py#L67-L91) | [the steps of reflect](tests/spec/test_memory.py#L433-L463) |
+
+## Architecture
+
+- **Modular monolith:** one library that runs inside your process, with a folder for each part ([`HindsightMemory`](src/hindsight_memory/engine/memory.py#L72-L442)).
+- **Ports and adapters:** the method knows only contracts for the models and the store, and separate classes fulfil them ([`MemoryStore`](src/hindsight_memory/store/contract.py#L414-L415), [`PostgresMemoryStore`](src/hindsight_memory/store/postgres.py#L73-L718)).
+- **Direction of imports**, from left to right only, checked by a test: `app`, `testing` → `adapters`, `official` → `evaluation` → `engine` → `tempr`, `cara` → `prompting`, `timeline`, `store` → `graph`, `ranking` → `core`. The contract for stores is in the same folder as the stores. We wrote the reasons below down only after the design was fixed.
+
+| Choice | Why | What we did not choose | What it costs | Whose reason |
+|---|---|---|---|---|
+| Facts, links and vectors share one PostgreSQL database, or stay in the process. | A fact and its links are saved together or not at all. | A graph database next to a vector database. | PostgreSQL needs the `pgvector` extension, and a graph search queries the database again at every step. | ours |
+| Summaries of people and things are written in the background. | Storing a conversation does not have to wait for them. | Updating them before the store call returns. | Right after storing, a summary can be out of date. | the paper's |
+| What the authors' code does differently is in one folder, `official`. | The default follows the paper, and you can still run the authors' way. | A switch inside each step. | Some steps exist twice, and both versions need upkeep. | ours |
 
 ## Where the paper is unclear, and what we chose
 
@@ -218,15 +228,12 @@ Notes:
 
 ## Limitations and open defects
 
-- 3 differences from the paper are recorded as open defects (1 high, 2 low), each with a failing test. [REPLICATION.md](REPLICATION.md#proven-defects-left-open-3) has the records.
+- 3 differences from the paper are recorded as open defects (1 high, 2 low), each with a failing test. [REPLICATION.md](REPLICATION.md#proven-defects-left-open-3) has the records. [REPLICATION.md](REPLICATION.md) lists how every statement of the paper was checked.
   - (high) **Names:** Eq. 2 of the paper compares a name with every stored entity. The default compares it only with names that are at least half alike, or where one name contains all words of the other. We keep it this way because comparing all of them merged unrelated organisations and places. For you: two names of one thing that look different, such as "NYC" and "New York City", stay separate, and facts about them are not linked. The reviews did not agree: one called this a defect against Eq. 2, two later ones accepted it as a recorded difference.
   - (low) **Grading temperature:** the paper grades answers at temperature 0. The benchmark sends 0 to the OpenAI API. Claude models and `codex exec` take no temperature, and Claude graded our scores. For you: grading the same answers again can give a slightly different score.
   - (low) **The paper's models:** GPT-OSS can be used through a server that speaks the OpenAI API (set `OPENAI_BASE_URL`). We tested this only against a stand-in server, never with the real model. Gemini is not supported. For you: our scores do not show what the method does with the paper's models.
-- The code has changed since it was last tested in full with a real model. Calls through the Anthropic API, the OpenAI API and `codex exec` were not tested. Neither was the behavior under many requests at once.
-- The paper's own setting (LongMemEval with GPT-OSS) was not run, so whether its gain appears there is still open.
+- The code has changed since it was last tested in full with a real model. Calls through the Anthropic API, the OpenAI API and `codex exec` were not tested. Neither was the behavior under many requests at once. The paper's own setting (LongMemEval with GPT-OSS) was not run, so whether its gain appears there is still open.
 - Similar names of different things can become one, such as "John Smith" and "Joan Smith". [Setting the limit](USING.md#names).
 - An entity that is mentioned often gets expensive, because every new fact makes the model read all facts about it again. [A cheaper option](USING.md#summaries).
 - Storing a conversation twice stores it twice, also when a retry follows a lost connection.
 - Some time expressions, such as "two weeks from today", are found only with the date model. [Which ones](USING.md#dates).
-
-[REPLICATION.md](REPLICATION.md) lists how every statement of the paper was checked.
