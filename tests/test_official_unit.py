@@ -52,6 +52,7 @@ from hindsight_memory.store import in_process, postgres
 from hindsight_memory.store.contract import MemoryStore, SearchScope
 from hindsight_memory.tempr import retention
 from hindsight_memory.tempr.extraction import Conversation, NarrativeFact
+from hindsight_memory.tempr.observations import ObservationWriter
 from hindsight_memory.tempr.retrieval import RecallTools
 from hindsight_memory.testing.fakes import OverlapReranker, ScriptedLanguageModel, WordCounter, WordEmbedder
 from hindsight_memory.timeline.date_ranges import DateRangeParser
@@ -131,6 +132,18 @@ def test_official_observes_only_entities_with_five_facts(memory: OfficialHindsig
         memory.retain("b", says("hello", days=2 * number))
         observed = [each for each in memory.store.list_page("b", "", 99) if each.network is Network.OBSERVATION]
         assert len(observed) == (number == 4)  # there at once, without waiting
+
+
+def test_official_keeps_the_conversation_whatever_fails_in_a_summary(
+    memory: OfficialHindsightMemory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail(*_: object, **__: object) -> None:
+        raise RuntimeError("the embedding service is gone")
+
+    monkeypatch.setattr(ObservationWriter, "_summarize", fail)
+    for number in range(5):
+        assert len(memory.retain("b", says("hello", days=2 * number)).facts) == 1
+    assert [each.network for each in memory.store.list_page("b", "", 99)] == [Network.WORLD] * 5
 
 
 def test_official_extraction_goes_piece_by_piece() -> None:

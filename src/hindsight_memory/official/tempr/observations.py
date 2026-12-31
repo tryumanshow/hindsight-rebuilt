@@ -7,7 +7,7 @@ from typing import override
 
 from hindsight_memory.core.checks import checked
 from hindsight_memory.core.contracts import Prompt
-from hindsight_memory.core.errors import ModelResponseError, ModelUnavailableError
+from hindsight_memory.core.errors import ModelUnavailableError
 from hindsight_memory.core.records import Entity, Fact
 from hindsight_memory.official.config import OBSERVED_ENTITIES, OBSERVED_FACTS, OBSERVED_MINIMUM
 from hindsight_memory.official.graph import event_date
@@ -40,14 +40,13 @@ class OfficialObservationWriter(observations.ObservationWriter):
                 continue
             recent = sorted(facts, key=event_date, reverse=True)[:OBSERVED_FACTS]
             try:
-                summary = self._summarize(entities[entity_id], recent)
-            except ModelResponseError as error:
+                if summary := self._summarize(entities[entity_id], recent):
+                    self._store.replace_observations(bank_id, entity_id, summary)
+            except ModelUnavailableError:  # the other entities would fail too
                 logger.exception("could not summarize entity %s of bank %s", entity_id, bank_id)
-                if isinstance(error, ModelUnavailableError):  # the other entities would fail too
-                    break
-                continue
-            if summary:
-                self._store.replace_observations(bank_id, entity_id, summary)
+                break
+            except Exception:  # like the authors' code: whatever fails here, the conversation stays stored
+                logger.exception("could not summarize entity %s of bank %s", entity_id, bank_id)
 
     @override
     def _write_prompt(self, entity: Entity, facts: Sequence[Fact]) -> Prompt:
